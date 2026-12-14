@@ -2,6 +2,8 @@
 
 작성일: 2026-11-13 · Codex 디자인/UX 계약 · Claude 앱 구현
 
+> 2026-11-17 구현 갱신: Claude 10단계에서 `/home` 예약 현황·강사 예시→상품 사전 선택·BottomNav 홈 `/home`이 구현되었다. 아래의 `미구현` 표기는 **10단계 이전 인계 시점**의 상태다. 현재 상태와 Figma 차이 5건의 판단은 [진행 기록](progress.md)을 우선한다. 음악 취향 5단계·AI 추천·강사 상세는 여전히 데모다.
+
 ## 1. 인계 범위와 현재 사실
 
 이 문서는 [예약 데이터 계약](data-contract.md)과 [1~9단계 명세](steps/)를 다시 쓰지 않고 **화면 간 연결과 구현 차이**를 정리한다. 실제 앱 프로젝트는 `/Users/jeongyohan/Desktop/Codeit-it-5/sprint-mission6`이며, 이 디자인 폴더와 자동 동기화되지 않는다. Claude는 9단계까지 구현하고 `npm run typecheck`, `npm run build`, Playwright **142/142 통과**를 [진행 기록](progress.md#claude-9단계-구현-기록-2026-11-12)에 남겼다. Codex는 이번 단계에서 앱 소스를 수정하거나 그 검사를 다시 실행하지 않았다.
