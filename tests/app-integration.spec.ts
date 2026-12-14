@@ -122,15 +122,50 @@ test('홈: 다른 탭에서 예약을 취소하면 다가오는 레슨이 갱신
   await other.close();
 });
 
-test('강사 카드 → 상품만 사전 선택된 생성 폼, 뒤로가기는 홈', async ({ page }) => {
+const pick = (page: Page, name: string) => page.getByRole('region', { name: '추천 강사' }).getByRole('link', { name: new RegExp(`^${name}`) });
+
+test('홈 구성: 히어로 → 서비스 특징 → 추천 강사 3명(전체보기) → 다가오는 레슨, 매칭률·별점·예시 표기 없음', async ({ page }) => {
+  const failures = watchErrors(page);
+  await openHome(page, storeOf([booking()]));
+  await expect(page.getByRole('heading', { level: 2, name: /나에게 맞는.*음악 선생님을.*찾아보세요/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: '햇살이 드는 방 안 의자 옆에 놓인 어쿠스틱 기타' })).toBeVisible();
+  await expect(page.getByRole('list', { name: '서비스 특징' }).getByRole('listitem')).toHaveText(['다양한 악기', '맞춤 강사', '전용 레슨공간', '간편한 예약']);
+  const picks = page.getByRole('region', { name: '추천 강사' }).locator('.lc-pick');
+  await expect(picks.filter({ visible: true })).toHaveCount(3);
+  await expect(pick(page, '김민준 선생님')).toContainText('1회 50,000원');
+  await expect(page.getByText(/예시|검증된 강사/)).toHaveCount(0);
+  await expect(page.getByText(/AI 매칭 9\d%|★/)).toHaveCount(0);
+  const order = await page.locator('.lc-home > *').evaluateAll((els) => els.map((el) => el.className.split(' ')[0]));
+  expect(order).toEqual(['lc-home-hero', 'lc-home-features', 'lc-home-section', 'lc-home-section', 'lc-list-footnote']);
+  await page.getByRole('link', { name: '강사 10명 전체보기' }).click();
+  await expect(page).toHaveURL(url('/instructors'));
+  await expect(page.getByRole('article', { name: /선생님$/ })).toHaveCount(10);
+  await page.goBack();
+  await page.getByRole('link', { name: '강사 찾기' }).click();
+  await expect(page).toHaveURL(url('/instructors'));
+  expect(failures).toEqual([]);
+});
+
+test('강사 목록: 카드 → 상품 사전 선택 생성 폼, 뒤로가기는 강사 목록', async ({ page }) => {
+  const failures = watchErrors(page);
+  await seed(page, storeOf([]));
+  await page.goto(url('/instructors'));
+  const card = page.getByRole('article', { name: '이서연 선생님' });
+  await expect(card.getByRole('img', { name: '이서연 선생님 프로필 사진' })).toBeVisible();
+  await expect(card).toContainText('60분 · 1회 60,000원');
+  await card.getByRole('link', { name: /이 강사와 레슨하기/ }).click();
+  await expect(page).toHaveURL(url('/bookings/new?offerId=offer-lee-vocal-60&from=instructors'));
+  await expect(field(page, '강사 · 레슨 (필수)')).toHaveValue('offer-lee-vocal-60');
+  await page.getByRole('button', { name: '강사 목록으로 돌아가기' }).click();
+  await expect(page).toHaveURL(url('/instructors'));
+  await expect(page.getByRole('navigation', { name: '앱 메뉴' }).getByRole('link', { name: '찾기' })).toHaveAttribute('aria-current', 'page');
+  expect(failures).toEqual([]);
+});
+
+test('추천 강사 카드 → 상품만 사전 선택된 생성 폼, 뒤로가기는 홈', async ({ page }) => {
   const failures = watchErrors(page);
   await openHome(page, storeOf([]));
-  const instructor = page.getByRole('article', { name: '김민준 선생님' });
-  await expect(instructor.getByText('기타', { exact: true })).toBeVisible();
-  await expect(instructor.getByText('60분 · 1회 50,000원')).toBeVisible();
-  await expect(page.getByText(/예시/)).toHaveCount(0);
-  await expect(page.getByText(/AI 매칭 9\d%|★/)).toHaveCount(0);
-  await instructor.getByRole('link', { name: '이 강사와 레슨하기' }).click();
+  await pick(page, '김민준 선생님').click();
   await expect(page).toHaveURL(url(`/bookings/new?offerId=${OFFER}&from=home`));
   await expect(field(page, '강사 · 레슨 (필수)')).toBeEnabled();
   await expect(field(page, '강사 · 레슨 (필수)')).toHaveValue(OFFER);
@@ -237,12 +272,12 @@ test('홈 레이아웃·내비·키보드: 390/320 가로 넘침 없음, 홈 탭
     await expect(nav).toBeInViewport();
     await expect(nav.getByRole('link', { name: '홈' })).toHaveAttribute('aria-current', 'page');
     await expect(nav.getByRole('link', { name: '예약' })).toHaveAttribute('href', '/bookings');
-    await expect(nav.getByRole('link')).toHaveCount(2); // 찾기·마이는 준비 중(링크 아님)
-    const photo = page.getByRole('img', { name: '김민준 선생님 프로필 사진' });
-    await expect(photo).toBeVisible();
-    expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await expect(nav.getByRole('link')).toHaveCount(3); // 마이는 준비 중(링크 아님)
+    for (const img of await page.locator('.lc-home-hero__image, .lc-pick__photo').filter({ visible: true }).all()) {
+      expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
   }
-  const cta = page.getByRole('link', { name: '이 강사와 레슨하기' }).first();
+  const cta = pick(page, '김민준 선생님');
   for (let i = 0; i < 12; i += 1) {
     await page.keyboard.press('Tab');
     if (await cta.evaluate((el) => el === document.activeElement)) break;
@@ -271,7 +306,7 @@ test('정적 경로 직접 진입·새로고침: 앱 홈 /, 상세·수정 ?id=,
 
 // 태블릿 가로(1180×820, 1024×768): 하단 내비가 왼쪽 사이드바가 되고 카드가 2열 이상으로 놓인다.
 for (const [width, height] of [[1180, 820], [1024, 768]] as const) {
-  test(`태블릿 가로 ${width}×${height}: 사이드바 내비, 강사·예약 카드 2열, 가로 넘침 없음`, async ({ page }) => {
+  test(`태블릿 가로 ${width}×${height}: 사이드바 내비, 추천 강사 5명 한 줄, 강사·예약 카드 2열, 가로 넘침 없음`, async ({ page }) => {
     const failures = watchErrors(page);
     await openHome(page, storeOf([booking(), booking({ date: seoulDate(Date.now() + 9 * DAY) })]), width, height);
     await expectNoHorizontalOverflow(page);
@@ -281,8 +316,18 @@ for (const [width, height] of [[1180, 820], [1024, 768]] as const) {
     expect(navBox.x).toBe(0);
     expect(navBox.height).toBeGreaterThan(height - 2);
     expect(main.x).toBeGreaterThanOrEqual(navBox.x + navBox.width);
-    await expect(page.getByRole('article', { name: /선생님$/ })).toHaveCount(10);
+    // 추천 강사는 태블릿 가로에서 5명이 한 줄
+    const picks = page.locator('.lc-home-picks > li');
+    await expect(picks.filter({ visible: true })).toHaveCount(5);
+    const [p1, p5] = [(await picks.nth(0).boundingBox())!, (await picks.nth(4).boundingBox())!];
+    expect(Math.abs(p1.y - p5.y)).toBeLessThan(1);
+
+    // 강사 목록은 2열
+    await nav.getByRole('link', { name: '찾기' }).click();
+    await expect(page).toHaveURL(url('/instructors'));
+    await expectNoHorizontalOverflow(page);
     const cards = page.locator('.lc-home-instructors > li');
+    await expect(cards).toHaveCount(10);
     const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
     expect(Math.abs(a.y - b.y)).toBeLessThan(1);
     expect(b.x).toBeGreaterThan(a.x + a.width);

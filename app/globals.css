@@ -227,8 +227,30 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-home-instructor__photo{width:var(--lc-home-photo-width);height:var(--lc-home-photo-height);flex-shrink:0;object-fit:cover;border-radius:var(--lc-radius-compact);background:var(--lc-surface)}
 .lc-home-instructor__info{display:flex;flex-direction:column;align-items:flex-start;gap:var(--lc-space-1);min-width:0}
 .lc-home-badge{display:inline-flex;align-items:center;height:24px;padding:0 var(--lc-space-2);border-radius:var(--lc-radius-full);background:var(--lc-mint);color:var(--lc-mint-ink);font-size:12px;line-height:18px;font-weight:700}
-/* 홈 강사 목록(가상 강사 10명) */
-.lc-home-section__count{font-size:14px;line-height:21px;font-weight:500;color:var(--lc-muted)}
+/* 홈 히어로 · 서비스 특징 · 추천 강사 — Figma 01_Home_Reference(23:67) Hero 29:87 · Service Features 30:69 · Carousel 30:95 */
+:root{--lc-hero-min-height:241px;--lc-hero-cta-width:240px;--lc-pick-gap:9px}
+.lc-home>*{flex-shrink:0}
+.lc-home-hero{position:relative;min-height:var(--lc-hero-min-height);margin:0 calc(var(--lc-space-5) * -1);padding:var(--lc-space-5) var(--lc-space-5) var(--lc-space-3);overflow:hidden}
+.lc-home-hero__image{position:absolute;top:0;right:0;width:55%;height:100%;object-fit:cover;object-position:62% center;-webkit-mask-image:linear-gradient(to right,transparent,#000 32%);mask-image:linear-gradient(to right,transparent,#000 32%)}
+.lc-home-hero__copy{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--lc-space-3)}
+.lc-home-hero__title,.lc-home-hero__description{text-shadow:0 0 12px var(--lc-white),0 0 4px var(--lc-white)}
+@media(max-width:360px){.lc-home-hero__image{width:46%}.lc-home-hero__title{font-size:27px;line-height:35px}.lc-home-hero__description{font-size:13px;line-height:20px}}
+.lc-home-hero__title{font-size:30px;line-height:38px;font-weight:900;letter-spacing:-1.2px}
+.lc-home-hero__description{font-size:14px;line-height:21px;color:var(--lc-muted)}
+.lc-button.lc-home-hero__cta{min-width:var(--lc-hero-cta-width);gap:var(--lc-space-3)}
+.lc-home-features{list-style:none;margin:0;padding:var(--lc-space-2) 6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--lc-pick-gap);border-radius:var(--lc-radius-card);background:var(--lc-surface)}
+.lc-home-feature{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--lc-space-1);min-width:0;min-height:63px;padding:var(--lc-space-2) 2px;border-radius:var(--lc-radius-compact);background:var(--lc-white);font-size:12px;line-height:16px;font-weight:500;text-align:center}
+.lc-home-picks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--lc-pick-gap)}
+.lc-home-picks>li:nth-child(n+4){display:none}
+.lc-pick{display:flex;flex-direction:column;gap:2px;min-width:0;border-radius:var(--lc-radius-compact);color:var(--lc-ink)}
+.lc-pick__media{position:relative;display:block;aspect-ratio:114/110;margin-bottom:var(--lc-space-1);border-radius:var(--lc-radius-compact);overflow:hidden;background:var(--lc-surface)}
+.lc-pick__photo{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.lc-pick__badge{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;height:22px;padding:0 var(--lc-space-2);border-radius:var(--lc-radius-full);background:var(--lc-mint);color:var(--lc-mint-ink);font-size:11px;line-height:16px;font-weight:700}
+.lc-pick__name{font-size:14px;line-height:20px;font-weight:700;letter-spacing:-.2px}
+.lc-pick__genres,.lc-pick__price{font-size:12px;line-height:17px;color:var(--lc-muted)}
+.lc-pick__price{font-weight:700;color:var(--lc-ink)}
+/* 강사 목록(/instructors) · 강사 카드 */
+.lc-instructors__count{margin-bottom:var(--lc-space-3);font-size:14px;line-height:21px;font-weight:500;color:var(--lc-muted)}
 .lc-home-instructors{list-style:none;margin:0;padding:0;display:grid;gap:var(--lc-space-3)}
 .lc-home-instructors>li{display:flex;min-width:0}
 .lc-home-instructor{flex:1 1 auto}
@@ -253,6 +275,17 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
   .lc-bottom-nav__tab[data-active]{background:var(--lc-surface);font-weight:700}
   .lc-header{max-width:none}
   .lc-home{gap:32px}
+  .lc-home-hero{margin:0;min-height:340px;padding:48px 40px;border-radius:24px;background:var(--lc-surface)}
+  .lc-home-hero__image{width:58%}
+  .lc-home-hero__title,.lc-home-hero__description{text-shadow:none}
+  .lc-home-hero__title{font-size:44px;line-height:56px;letter-spacing:-2px}
+  .lc-home-hero__description{font-size:17px;line-height:27px}
+  .lc-home-features{gap:var(--lc-space-3);padding:var(--lc-space-3)}
+  .lc-home-feature{flex-direction:row;gap:var(--lc-space-2);min-height:64px;font-size:14px;line-height:20px}
+  .lc-home-picks{grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--lc-space-4)}
+  .lc-home-picks>li:nth-child(n+4){display:block}
+  .lc-pick__name{font-size:16px;line-height:24px}
+  .lc-pick__genres,.lc-pick__price{font-size:13px;line-height:19px}
   .lc-home-instructors,.lc-booking-list{grid-template-columns:repeat(auto-fill,minmax(var(--lc-tablet-card-min),1fr));gap:var(--lc-space-4)}
   .lc-app--nav .lc-list-cta{width:auto;min-width:240px}
   .lc-chips{grid-template-columns:repeat(5,96px)}

@@ -49,13 +49,17 @@ export function bookingEditHref(id: BookingId, context?: ListQuery): string {
 /** 앱 홈. 서비스 소개 랜딩을 없애고 첫 화면 `/`에 예약 현황을 보여주는 앱 홈을 둔다. */
 export const HOME_HREF = '/';
 
+/** 강사 목록(하단 내비 `찾기`, 홈 `전체보기`). */
+export const INSTRUCTORS_HREF = '/instructors';
+
 /** 생성 화면이 사전 선택으로 받는 상품 ID 쿼리 이름. 날짜·시각·공간·확인 체크는 전달하지 않는다. */
 export const OFFER_ID_PARAM = 'offerId';
 /** 생성 화면의 진입 문맥. 허용값만 읽고 임의 복귀 URL은 받지 않는다. */
 export const ENTRY_PARAM = 'from';
-export type NewBookingEntry = 'list' | 'home';
+export type NewBookingEntry = 'list' | 'home' | 'instructors';
+const ENTRY_VALUES: readonly NewBookingEntry[] = ['list', 'home', 'instructors'];
 
-/** `/bookings/new?offerId=...&from=home`. 문맥이 목록이면 `from`을 붙이지 않는다. */
+/** `/bookings/new?offerId=...&from=home|instructors`. 문맥이 목록이면 `from`을 붙이지 않는다. */
 export function newBookingHref({ offerId, from = 'list' }: { offerId?: string; from?: NewBookingEntry } = {}): string {
   const params = new URLSearchParams();
   if (offerId) params.set(OFFER_ID_PARAM, offerId);
@@ -67,5 +71,6 @@ export function newBookingHref({ offerId, from = 'list' }: { offerId?: string; f
 /** URL에서 생성 진입 정보를 읽는다. `offerId`는 존재 여부만 전달하고 유효성은 카탈로그로 화면에서 판정한다. */
 export function parseNewBookingEntry(params: Pick<URLSearchParams, 'get' | 'has'>): { offerId: string | null; from: NewBookingEntry } {
   const offerId = params.has(OFFER_ID_PARAM) ? (params.get(OFFER_ID_PARAM) ?? '').trim() : null;
-  return { offerId, from: params.get(ENTRY_PARAM) === 'home' ? 'home' : 'list' };
+  const from = params.get(ENTRY_PARAM);
+  return { offerId, from: ENTRY_VALUES.find((v) => v !== 'list' && v === from) ?? 'list' };
 }

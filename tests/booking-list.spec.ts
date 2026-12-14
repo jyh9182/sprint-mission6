@@ -244,14 +244,14 @@ test('카드·CTA 키보드 조작, 포커스 링, 상세 경로, 뒤로 오면 
   await expect.poll(() => viewport(page).evaluate((el) => el.scrollTop)).toBeGreaterThan(400);
 });
 
-test('하단 내비: 예약 탭 현재 위치, 준비 중 탭은 링크 아님', async ({ page }) => {
+test('하단 내비: 예약 탭 현재 위치, 찾기는 강사 목록, 마이는 준비 중(링크 아님)', async ({ page }) => {
   await openWith(page, store([]));
   const nav = page.getByRole('navigation', { name: '앱 메뉴' });
   await expect(nav.getByRole('link', { name: '예약' })).toHaveAttribute('aria-current', 'page');
   await expect(nav.getByRole('link', { name: '예약' })).toHaveAttribute('href', '/bookings');
   await expect(nav.getByRole('link', { name: '홈' })).toHaveAttribute('href', '/');
-  await expect(nav.getByRole('link')).toHaveCount(2);
-  await expect(nav.getByText('찾기')).toBeVisible();
+  await expect(nav.getByRole('link', { name: '찾기' })).toHaveAttribute('href', '/instructors');
+  await expect(nav.getByRole('link')).toHaveCount(3);
   await expect(nav.getByText('마이')).toBeVisible();
   // 초기화와 무관하게 하단 탭은 이동 가능해야 하므로 링크로 렌더링된다(서버 HTML 포함)
 });

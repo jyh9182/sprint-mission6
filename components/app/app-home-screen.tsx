@@ -2,28 +2,36 @@
 
 import Link from 'next/link';
 import { BottomNav } from '@/components/app/bottom-nav';
-import { Button, useClientReady } from '@/components/ui/button';
+import { InstructorTile, selectableInstructors } from '@/components/app/instructor-card';
+import { Button } from '@/components/ui/button';
 import { InlineAlert } from '@/components/ui/inline-alert';
 import { getBookingCatalog } from '@/lib/bookings/catalog';
-import { formatPrice, selectableOffers, selectableSpaces } from '@/lib/bookings/form';
-import { formatGenres, formatInstrument, formatLessonDate, formatLessonTimeRange, formatSpace, instructorDisplayName } from '@/lib/bookings/format';
+import { formatInstrument, formatLessonDate, formatLessonTimeRange, formatSpace, instructorDisplayName } from '@/lib/bookings/format';
 import { countUpcomingBookings, selectUpcomingBooking } from '@/lib/bookings/home';
 import { ERROR_MESSAGES } from '@/lib/bookings/messages';
-import { BOOKINGS_HREF, newBookingHref } from '@/lib/bookings/routes';
+import { BOOKINGS_HREF, INSTRUCTORS_HREF } from '@/lib/bookings/routes';
 import { useBookings, type BookingsState } from '@/lib/bookings/use-bookings';
 import { useNow } from '@/lib/bookings/use-now';
-import type { BookingCatalog, InstructorReference, LessonOfferReference } from '@/lib/bookings/types';
 
-// 앱 홈(첫 화면 `/`). Figma 01_Home_Reference(23:67)의 `다가오는 레슨`·강사 영역을 실제 데이터로 구현한다.
+// 앱 홈(첫 화면 `/`). Figma 01_Home_Reference(23:67) 순서를 따른다:
+// 히어로 → 서비스 특징 4개 → 추천 강사(스마트폰 3명·태블릿 가로 5명, `전체보기`는 강사 목록) → 다가오는 레슨.
 // - 다가오는 레슨: useBookings()의 검증된 v2 데이터에서 서울 시각 기준 다음 예정 1건만 계산한다(Figma 고정 날짜 사용 안 함).
-// - 강사: 카탈로그의 예약 가능한 상품(가상 강사 10명)을 모두 보여주고 `/bookings/new?offerId=`로 사전 선택 진입한다.
-//   AI 매칭률·별점·후기 수·검증 배지는 근거 데이터가 없어 표시하지 않는다(CLAUDE.md 허위 후기·실적 금지).
+// - 추천 강사: 카탈로그 순서의 앞 5명. AI 매칭률·별점·후기 수·찜·알림은 근거 데이터·기능이 없어 옮기지 않는다
+//   (CLAUDE.md 허위 후기·실적 금지). Figma의 `검증된 강사` 특징은 사실인 `맞춤 강사`로 바꿨다.
 // 데모 안내는 화면 하단 한 줄만 둔다. 홈에서는 예약 데이터를 만들거나 고치지 않는다.
+
+const PICK_COUNT = 5;
+const FEATURES = [
+  { label: '다양한 악기', icon: '/assets/ui/feature-instrument.svg' },
+  { label: '맞춤 강사', icon: '/assets/ui/feature-instructor.svg' },
+  { label: '전용 레슨공간', icon: '/assets/ui/location.svg' },
+  { label: '간편한 예약', icon: '/assets/ui/calendar.svg' },
+] as const;
 
 export function AppHomeScreen() {
   const { state, retry, retrying } = useBookings();
   const catalog = getBookingCatalog();
-  const offers = selectableInstructors(catalog);
+  const picks = selectableInstructors(catalog);
   return (
     <div className="lc-app lc-app--nav">
       <div className="lc-app__top">
@@ -33,28 +41,48 @@ export function AppHomeScreen() {
         </header>
       </div>
       <div className="lc-list-viewport lc-home" aria-busy={state.status === 'initializing' || undefined}>
+        <section className="lc-home-hero" aria-labelledby="home-hero-title">
+          <img className="lc-home-hero__image" src="/assets/hero.png" alt="햇살이 드는 방 안 의자 옆에 놓인 어쿠스틱 기타" width={1402} height={1122} fetchPriority="high" />
+          <div className="lc-home-hero__copy">
+            <h2 id="home-hero-title" className="lc-home-hero__title">나에게 맞는<br />음악 선생님을<br />찾아보세요</h2>
+            <p className="lc-home-hero__description">악기와 장르, 가까운 스튜디오로<br />나와 잘 맞는 강사를 만나보세요.</p>
+            <Button asChild variant="appPrimary" className="lc-home-hero__cta">
+              <Link href={INSTRUCTORS_HREF}>강사 찾기<img src="/assets/ui/arrow-right.svg" alt="" width={20} height={20} /></Link>
+            </Button>
+          </div>
+        </section>
+
+        <ul className="lc-home-features" aria-label="서비스 특징">
+          {FEATURES.map((f) => (
+            <li key={f.label} className="lc-home-feature">
+              <img src={f.icon} alt="" width={22} height={22} />
+              <span>{f.label}</span>
+            </li>
+          ))}
+        </ul>
+
+        <section className="lc-home-section" aria-labelledby="home-picks-title">
+          <div className="lc-home-section__head">
+            <h2 id="home-picks-title" className="lc-home-section__title">추천 강사</h2>
+            <Link href={INSTRUCTORS_HREF} className="lc-home-section__more lc-focus-ring" aria-label={`강사 ${picks.length}명 전체보기`}>전체보기 ›</Link>
+          </div>
+          {picks.length > 0 ? (
+            <ul className="lc-home-picks">
+              {picks.slice(0, PICK_COUNT).map(({ offer, instructor }) => (
+                <li key={offer.id}><InstructorTile offer={offer} instructor={instructor} /></li>
+              ))}
+            </ul>
+          ) : (
+            <p className="lc-home-card__meta">현재 예약할 수 있는 레슨이 없어요.</p>
+          )}
+        </section>
+
         <section className="lc-home-section" aria-labelledby="home-upcoming-title">
           <div className="lc-home-section__head">
             <h2 id="home-upcoming-title" className="lc-home-section__title">다가오는 레슨</h2>
             <Link href={BOOKINGS_HREF} className="lc-home-section__more lc-focus-ring">예약 전체보기 ›</Link>
           </div>
           <UpcomingLesson state={state} retrying={retrying} onRetry={retry} />
-        </section>
-
-        <section className="lc-home-section lc-home-section--instructors" aria-labelledby="home-instructor-title">
-          <div className="lc-home-section__head">
-            <h2 id="home-instructor-title" className="lc-home-section__title">레슨 가능한 강사</h2>
-            <span className="lc-home-section__count">{offers.length}명</span>
-          </div>
-          {offers.length > 0 ? (
-            <ul className="lc-home-instructors">
-              {offers.map(({ offer, instructor }) => (
-                <li key={offer.id}><InstructorCard catalog={catalog} offer={offer} instructor={instructor} /></li>
-              ))}
-            </ul>
-          ) : (
-            <p className="lc-home-card__meta">현재 예약할 수 있는 레슨이 없어요.</p>
-          )}
         </section>
 
         <p className="lc-list-footnote lc-home__footnote">
@@ -121,43 +149,5 @@ function UpcomingLesson({ state, retrying, onRetry }: { state: BookingsState; re
         <span>예약 목록 보기 ›</span>
       </span>
     </Link>
-  );
-}
-
-/** 예약 가능한 상품마다 강사 정보를 붙인다. 비활성 강사·상품은 제외한다. */
-function selectableInstructors(catalog: BookingCatalog) {
-  return selectableOffers(catalog).flatMap(({ offer }) => {
-    const instructor = catalog.instructors.find((i) => i.id === offer.instructorId);
-    return instructor ? [{ offer, instructor }] : [];
-  });
-}
-
-function InstructorCard({ catalog, offer, instructor }: { catalog: BookingCatalog; offer: LessonOfferReference; instructor: InstructorReference }) {
-  const ready = useClientReady();
-  const name = instructorDisplayName(instructor.name);
-  const nameId = `home-instructor-${offer.id}`;
-  const studios = [...new Set(selectableSpaces(catalog, offer.id).map((s) => s.studioName))].join(' · ');
-  const action = <>이 강사와 레슨하기<span className="sr-only"> ({name})</span></>;
-  return (
-    <article className="lc-home-card lc-home-instructor" aria-labelledby={nameId}>
-      <div className="lc-home-instructor__body">
-        <img className="lc-home-instructor__photo" src={instructor.photoSrc} alt={`${name} 프로필 사진`} width={96} height={112} loading="lazy" />
-        <div className="lc-home-instructor__info">
-          <span className="lc-home-badge">{offer.instrumentLabel}</span>
-          <h3 id={nameId} className="lc-home-card__title">{name}</h3>
-          <p className="lc-home-card__meta">{formatGenres(offer.genres)}</p>
-          <p className="lc-home-card__meta">{studios}</p>
-          <p className="lc-home-instructor__price">{offer.durationMinutes}분 · 1회 {formatPrice(offer.examplePriceKRW)}</p>
-        </div>
-      </div>
-      <p className="lc-home-instructor__intro">{instructor.intro}</p>
-      {ready ? (
-        <Button asChild variant="appPrimary" className="lc-home-card__action">
-          <Link href={newBookingHref({ offerId: offer.id, from: 'home' })}>{action}</Link>
-        </Button>
-      ) : (
-        <Button variant="appPrimary" className="lc-home-card__action" disabled>{action}</Button>
-      )}
-    </article>
   );
 }
