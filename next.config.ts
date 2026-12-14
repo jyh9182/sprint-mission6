@@ -6,6 +6,7 @@ const config: NextConfig = {
   images: {unoptimized: true},
   devIndicators: false,
   turbopack: {root: process.cwd()},
+  experimental: {agentUpgrade: 'security'},
   // Only the explicitly configured Figma preview may use the remote dev server.
   allowedDevOrigins: figmaPreviewHost ? [figmaPreviewHost] : [],
 };
