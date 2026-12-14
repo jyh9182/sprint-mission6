@@ -49,15 +49,37 @@ export function bookingEditHref(id: BookingId, context?: ListQuery): string {
 /** 앱 홈. 서비스 소개 랜딩을 없애고 첫 화면 `/`에 예약 현황을 보여주는 앱 홈을 둔다. */
 export const HOME_HREF = '/';
 
-/** 강사 목록(하단 내비 `찾기`, 홈 `전체보기`). */
+/** 강사 목록(홈 `추천 강사 · 전체보기`). */
 export const INSTRUCTORS_HREF = '/instructors';
+
+/** 강사 찾기 흐름(Figma 05 → 02 → 06 → 07 → 08 → 03). 홈 `강사 찾기`와 하단 내비 `찾기`가 같은 첫 단계로 간다. */
+export const FIND_HREFS = {
+  instrument: '/find/instrument',
+  taste: '/find/taste',
+  goal: '/find/goal',
+  preferences: '/find/preferences',
+  matching: '/find/matching',
+  results: '/find/results',
+} as const;
+export const FIND_START_HREF = FIND_HREFS.instrument;
+
+/** 강사 상세(Figma 04). 정적 export라 `?offer=` 쿼리로 상품을 받는다. `from`은 뒤로가기 목적지. */
+export const INSTRUCTOR_DETAIL_PATH = '/instructors/detail';
+export type InstructorDetailFrom = 'results' | 'home' | 'instructors';
+export function instructorDetailHref(offerId: string, from: InstructorDetailFrom): string {
+  return `${INSTRUCTOR_DETAIL_PATH}?offer=${encodeURIComponent(offerId)}&from=${from}`;
+}
+export function parseInstructorDetail(params: Pick<URLSearchParams, 'get'>): { offerId: string | null; from: InstructorDetailFrom } {
+  const from = params.get('from');
+  return { offerId: params.get('offer'), from: from === 'results' || from === 'instructors' ? from : 'home' };
+}
 
 /** 생성 화면이 사전 선택으로 받는 상품 ID 쿼리 이름. 날짜·시각·공간·확인 체크는 전달하지 않는다. */
 export const OFFER_ID_PARAM = 'offerId';
 /** 생성 화면의 진입 문맥. 허용값만 읽고 임의 복귀 URL은 받지 않는다. */
 export const ENTRY_PARAM = 'from';
-export type NewBookingEntry = 'list' | 'home' | 'instructors';
-const ENTRY_VALUES: readonly NewBookingEntry[] = ['list', 'home', 'instructors'];
+export type NewBookingEntry = 'list' | 'home' | 'instructors' | 'detail';
+const ENTRY_VALUES: readonly NewBookingEntry[] = ['list', 'home', 'instructors', 'detail'];
 
 /** `/bookings/new?offerId=...&from=home|instructors`. 문맥이 목록이면 `from`을 붙이지 않는다. */
 export function newBookingHref({ offerId, from = 'list' }: { offerId?: string; from?: NewBookingEntry } = {}): string {

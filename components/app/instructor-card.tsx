@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Button, useClientReady } from '@/components/ui/button';
 import { formatPrice, selectableOffers, selectableSpaces } from '@/lib/bookings/form';
 import { formatGenres, instructorDisplayName } from '@/lib/bookings/format';
-import { newBookingHref, type NewBookingEntry } from '@/lib/bookings/routes';
+import { instructorDetailHref, newBookingHref, type NewBookingEntry } from '@/lib/bookings/routes';
 import type { BookingCatalog, InstructorReference, LessonOfferReference } from '@/lib/bookings/types';
 
 // 가상 강사 카드. 카탈로그의 예약 가능한 상품만 쓰고, AI 매칭률·별점·후기 수·검증 배지는 근거 데이터가 없어 표시하지 않는다.
@@ -54,16 +54,16 @@ export function InstructorCard({ catalog, offer, instructor, from }: InstructorO
   );
 }
 
-/** 카드 전체가 하나의 링크다. 누르면 이 강사의 상품이 사전 선택된 예약 화면으로 간다. */
+/** 카드 전체가 하나의 링크다. 누르면 강사 상세(Figma 04)로 간다. */
 export function InstructorTile({ offer, instructor }: InstructorOffer) {
   const name = instructorDisplayName(instructor.name);
   const genres = formatGenres(offer.genres);
   const price = `1회 ${formatPrice(offer.examplePriceKRW)}`;
   return (
     <Link
-      href={newBookingHref({ offerId: offer.id, from: 'home' })}
+      href={instructorDetailHref(offer.id, 'home')}
       className="lc-pick lc-focus-ring"
-      aria-label={`${name}, ${offer.instrumentLabel}, ${genres}, ${price}, 레슨 예약하기`}
+      aria-label={`${name}, ${offer.instrumentLabel}, ${genres}, ${price}, 강사 상세 보기`}
     >
       <span className="lc-pick__media">
         <img className="lc-pick__photo" src={instructor.photoSrc} alt="" width={192} height={224} />

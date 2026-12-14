@@ -142,7 +142,7 @@ test('홈 구성: 히어로 → 서비스 특징 → 추천 강사 3명(전체�
   await expect(page.getByRole('article', { name: /선생님$/ })).toHaveCount(10);
   await page.goBack();
   await page.getByRole('link', { name: '강사 찾기' }).click();
-  await expect(page).toHaveURL(url('/instructors'));
+  await expect(page).toHaveURL(url('/find/instrument'));
   expect(failures).toEqual([]);
 });
 
@@ -162,11 +162,16 @@ test('강사 목록: 카드 → 상품 사전 선택 생성 폼, 뒤로가기는
   expect(failures).toEqual([]);
 });
 
-test('추천 강사 카드 → 상품만 사전 선택된 생성 폼, 뒤로가기는 홈', async ({ page }) => {
+test('추천 강사 카드 → 강사 상세 → 상품만 사전 선택된 생성 폼, 뒤로가기는 상세 → 홈', async ({ page }) => {
   const failures = watchErrors(page);
   await openHome(page, storeOf([]));
   await pick(page, '김민준 선생님').click();
-  await expect(page).toHaveURL(url(`/bookings/new?offerId=${OFFER}&from=home`));
+  await expect(page).toHaveURL(url(`/instructors/detail?offer=${OFFER}&from=home`));
+  await expect(page.getByRole('heading', { level: 2, name: '김민준 선생님' })).toBeVisible();
+  // 강사 찾기를 하지 않았으면 `잘 맞는 이유`를 만들지 않는다
+  await expect(page.getByText('회원님과 잘 맞는 이유')).toHaveCount(0);
+  await page.getByRole('link', { name: /이 강사와 레슨하기/ }).click();
+  await expect(page).toHaveURL(url(`/bookings/new?offerId=${OFFER}&from=detail`));
   await expect(field(page, '강사 · 레슨 (필수)')).toBeEnabled();
   await expect(field(page, '강사 · 레슨 (필수)')).toHaveValue(OFFER);
   await expect(field(page, '날짜 (필수)')).toHaveValue('');
@@ -175,7 +180,9 @@ test('추천 강사 카드 → 상품만 사전 선택된 생성 폼, 뒤로가�
   await expect(ack(page)).not.toBeChecked();
   await expect(page.locator('.lc-alert--error')).toHaveCount(0);
 
-  // 사전 선택만으로는 미저장 변경이 아니다 → 확인 없이 홈으로
+  // 사전 선택만으로는 미저장 변경이 아니다 → 확인 없이 상세로, 상세에서 홈으로
+  await page.getByRole('button', { name: '강사 상세로 돌아가기' }).click();
+  await expect(page).toHaveURL(url(`/instructors/detail?offer=${OFFER}&from=home`));
   await page.getByRole('button', { name: '홈으로 돌아가기' }).click();
   await expect(page).toHaveURL(url('/'));
   expect(failures).toEqual([]);
@@ -284,7 +291,7 @@ test('홈 레이아웃·내비·키보드: 390/320 가로 넘침 없음, 홈 탭
   }
   await expect(cta).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(url(`/bookings/new?offerId=${OFFER}&from=home`));
+  await expect(page).toHaveURL(url(`/instructors/detail?offer=${OFFER}&from=home`));
   expect(failures).toEqual([]);
 });
 
@@ -322,9 +329,10 @@ for (const [width, height] of [[1180, 820], [1024, 768]] as const) {
     const [p1, p5] = [(await picks.nth(0).boundingBox())!, (await picks.nth(4).boundingBox())!];
     expect(Math.abs(p1.y - p5.y)).toBeLessThan(1);
 
-    // 강사 목록은 2열
+    // 찾기 탭은 강사 찾기 1단계, 강사 목록(전체보기)은 2열
     await nav.getByRole('link', { name: '찾기' }).click();
-    await expect(page).toHaveURL(url('/instructors'));
+    await expect(page).toHaveURL(url('/find/instrument'));
+    await page.goto(url('/instructors'));
     await expectNoHorizontalOverflow(page);
     const cards = page.locator('.lc-home-instructors > li');
     await expect(cards).toHaveCount(10);

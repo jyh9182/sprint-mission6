@@ -9,7 +9,7 @@ import { getBookingCatalog } from '@/lib/bookings/catalog';
 import { formatInstrument, formatLessonDate, formatLessonTimeRange, formatSpace, instructorDisplayName } from '@/lib/bookings/format';
 import { countUpcomingBookings, selectUpcomingBooking } from '@/lib/bookings/home';
 import { ERROR_MESSAGES } from '@/lib/bookings/messages';
-import { BOOKINGS_HREF, INSTRUCTORS_HREF } from '@/lib/bookings/routes';
+import { BOOKINGS_HREF, FIND_START_HREF, INSTRUCTORS_HREF } from '@/lib/bookings/routes';
 import { useBookings, type BookingsState } from '@/lib/bookings/use-bookings';
 import { useNow } from '@/lib/bookings/use-now';
 
@@ -47,7 +47,7 @@ export function AppHomeScreen() {
             <h2 id="home-hero-title" className="lc-home-hero__title">나에게 맞는<br />음악 선생님을<br />찾아보세요</h2>
             <p className="lc-home-hero__description">악기와 장르, 가까운 스튜디오로<br />나와 잘 맞는 강사를 만나보세요.</p>
             <Button asChild variant="appPrimary" className="lc-home-hero__cta">
-              <Link href={INSTRUCTORS_HREF}>강사 찾기<img src="/assets/ui/arrow-right.svg" alt="" width={20} height={20} /></Link>
+              <Link href={FIND_START_HREF}>강사 찾기<img src="/assets/ui/arrow-right.svg" alt="" width={20} height={20} /></Link>
             </Button>
           </div>
         </section>

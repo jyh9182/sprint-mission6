@@ -19,8 +19,20 @@ export interface InstructorReference {
   photoSrc: string;
   /** 카드에 보이는 한 줄 소개. 레슨 방식만 적고 경력·후기·실적은 적지 않는다. */
   intro: string;
+  /** 강사 상세의 소개 문단. 레슨 진행 방식만 적는다. */
+  bio: string;
+  /** 강사 상세 `레슨 스타일` 칩. */
+  styleTags: string[];
+  /** 강사가 맡는 레슨 목표·수강생 실력. 강사 찾기 맞춤 비교에 쓴다. */
+  goals: LessonGoalId[];
+  levels: SkillLevelId[];
   active: boolean;
 }
+
+export const LESSON_GOAL_IDS = ['hobby', 'song', 'skill', 'pro'] as const;
+export type LessonGoalId = (typeof LESSON_GOAL_IDS)[number];
+export const SKILL_LEVEL_IDS = ['first', 'beginner', 'intermediate', 'advanced'] as const;
+export type SkillLevelId = (typeof SKILL_LEVEL_IDS)[number];
 
 export interface LessonOfferReference {
   id: string;

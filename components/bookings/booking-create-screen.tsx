@@ -12,7 +12,7 @@ import { setBookingFlash } from '@/lib/bookings/flash';
 import { EMPTY_BOOKING_FORM, findSelectableOffer, mapSaveError, type BookingFormSubmitResult, type BookingFormValues } from '@/lib/bookings/form';
 import { ERROR_MESSAGES } from '@/lib/bookings/messages';
 import { getBookingRepository } from '@/lib/bookings/repository';
-import { bookingDetailHref, BOOKINGS_HREF, HOME_HREF, INSTRUCTORS_HREF, parseNewBookingEntry, type NewBookingEntry } from '@/lib/bookings/routes';
+import { bookingDetailHref, BOOKINGS_HREF, HOME_HREF, instructorDetailHref, INSTRUCTORS_HREF, parseNewBookingEntry, type NewBookingEntry } from '@/lib/bookings/routes';
 import type { BookingInput, StoreError } from '@/lib/bookings/types';
 import { useLeaveGuard } from '@/lib/bookings/use-leave-guard';
 
@@ -26,7 +26,7 @@ type InitState = { status: 'preparing' } | { status: 'ready' } | { status: 'erro
  * 10단계: URL의 진입 문맥을 읽는다(정적 export라 Suspense 안 클라이언트에서만 읽힌다).
  * - `?offerId=`: 활성 카탈로그 상품이면 상품만 사전 선택한다. 날짜·시각·공간·확인 체크는 비워 둔다.
  *   없거나 비활성인 ID는 다른 상품으로 대체하지 않고 빈 선택 + 오류 안내를 보인다.
- * - `?from=home|instructors`: 뒤로가기·이탈 목적지를 앱 홈·강사 목록으로 한다. 그 밖의 값은 예약 목록.
+ * - `?from=home|instructors|detail`: 뒤로가기·이탈 목적지를 앱 홈·강사 목록·강사 상세로 한다. 그 밖의 값은 예약 목록.
  */
 export function BookingCreateFromQuery() {
   const params = useSearchParams();
@@ -39,11 +39,17 @@ export function BookingCreateLoading() {
   return <BookingCreateScreen offerId={null} from="list" staticShell />;
 }
 
-const BACK: Record<NewBookingEntry, { href: string; label: string }> = {
+const BACK: Record<Exclude<NewBookingEntry, 'detail'>, { href: string; label: string }> = {
   list: { href: BOOKINGS_HREF, label: '예약 목록으로 돌아가기' },
   home: { href: HOME_HREF, label: '홈으로 돌아가기' },
   instructors: { href: INSTRUCTORS_HREF, label: '강사 목록으로 돌아가기' },
 };
+
+/** 강사 상세에서 들어오면 같은 강사 상세로 돌아간다. 상품 ID가 없으면 홈. */
+function backTarget(from: NewBookingEntry, offerId: string | null) {
+  if (from !== 'detail') return BACK[from];
+  return offerId ? { href: instructorDetailHref(offerId, 'home'), label: '강사 상세로 돌아가기' } : BACK.home;
+}
 
 export function BookingCreateScreen({ offerId = null, from = 'list', staticShell = false }: { offerId?: string | null; from?: NewBookingEntry; staticShell?: boolean }) {
   const router = useRouter();
@@ -54,7 +60,7 @@ export function BookingCreateScreen({ offerId = null, from = 'list', staticShell
   const revisionRef = React.useRef<number | null>(null);
   const [formState, setFormState] = React.useState({ dirty: false, saving: false });
   const [leaveOpen, setLeaveOpen] = React.useState(false);
-  const back = BACK[from];
+  const back = backTarget(from, offerId);
   // 사전 선택은 활성 상품일 때만. 빈 문자열·없는 ID·비활성 상품은 선택하지 않는다.
   const presetOffer = offerId ? findSelectableOffer(catalog, offerId) : undefined;
   const invalidOffer = offerId !== null && !presetOffer;
