@@ -1,13 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 224" width="192" height="224">
-<rect width="192" height="224" fill="#f3f6dc"/>
-<path d="M54 92c0-38 20-60 42-60s42 22 42 60v44c0 6-6 10-12 10H66c-6 0-12-4-12-10z" fill="#3a2a22"/>
-<path d="M26 224c4-48 34-74 70-74s66 26 70 74z" fill="#355c7d"/>
-
-<rect x="84" y="124" width="24" height="30" rx="10" fill="#deaa83"/>
-<ellipse cx="96" cy="98" rx="34" ry="40" fill="#deaa83"/>
-<ellipse cx="62" cy="100" rx="6" ry="9" fill="#deaa83"/><ellipse cx="130" cy="100" rx="6" ry="9" fill="#deaa83"/>
-<path d="M60 92c-2-34 16-56 36-56s38 22 36 56c-8-18-24-30-44-28-12 2-22 12-28 28z" fill="#3a2a22"/>
-<path d="M77 86q7-4 14 0M101 86q7-4 14 0" stroke="#3a2a22" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="84" cy="96" r="3.4" fill="#2a1f1a"/><circle cx="108" cy="96" r="3.4" fill="#2a1f1a"/>
-<circle cx="76" cy="110" r="5" fill="#f19c8f" opacity=".35"/><circle cx="116" cy="110" r="5" fill="#f19c8f" opacity=".35"/>
-<path d="M86 110q10 10 20 0z" fill="#8c4a3c"/>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece8f1"/><stop offset="1" stop-color="#d7d0e2"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".38" r=".55"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#514e4e"/><stop offset=".55" stop-color="#171414"/></linearGradient>
+<linearGradient id="cloth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#737254"/><stop offset="1" stop-color="#5e5d41"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eec9ad"/><stop offset="1" stop-color="#e2bda1"/></linearGradient>
+<radialGradient id="blush"><stop offset="0" stop-color="#e48c7e" stop-opacity=".38"/><stop offset="1" stop-color="#e48c7e" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="192" height="224" fill="url(#bg)"/>
+<rect width="192" height="224" fill="url(#glow)"/>
+<path d="M58 90C56 56 74 38 96 38C118 38 136 56 134 90L136 122C130 132 120 134 112 130H80C72 134 62 132 56 122Z" fill="url(#hair)"/>
+<path d="M84 118H108V152C104 158 88 158 84 152Z" fill="#ccab92"/>
+<path d="M16 224C20 180 50 156 96 154C142 156 172 180 176 224Z" fill="url(#cloth)"/><path d="M80 156C84 170 108 170 112 156L104 224H88Z" fill="#ece6da"/><path d="M80 156L90 224M112 156L102 224" stroke="#57563c" stroke-width="3" fill="none"/><circle cx="99" cy="196" r="2" fill="#57563c"/><circle cx="98" cy="212" r="2" fill="#57563c"/>
+<ellipse cx="64" cy="94" rx="5.5" ry="8.5" fill="#ccab92"/><ellipse cx="128" cy="94" rx="5.5" ry="8.5" fill="#ccab92"/>
+<circle cx="64" cy="106" r="2.4" fill="#d4b15f"/><circle cx="128" cy="106" r="2.4" fill="#d4b15f"/>
+<path d="M64 88C64 60 78 46 96 46C114 46 128 60 128 88C128 110 117 128 96 132C75 128 64 110 64 88Z" fill="url(#skin)"/>
+<path d="M78 124C86 132 106 132 114 124C108 130 100 133 96 133C92 133 84 130 78 124Z" fill="#ccab92" opacity=".5"/>
+<path d="M96 40C76 40 60 56 61 92L62 120C68 118 69 104 69 92C70 82 72 76 76 74C90 78 106 78 120 74C123 80 123 90 123 92C123 104 124 118 130 120L131 92C132 56 116 40 96 40Z" fill="url(#hair)"/><path d="M80 50Q96 44 114 52" stroke="#514e4e" stroke-width="2.5" fill="none" opacity=".45" stroke-linecap="round"/>
+<path d="M75 82Q82 78 89 81M103 81Q110 78 117 82" fill="none" stroke="#141212" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="82" cy="92" rx="3.2" ry="3.8" fill="#2a201b"/><ellipse cx="110" cy="92" rx="3.2" ry="3.8" fill="#2a201b"/><circle cx="83.2" cy="90.6" r="1" fill="#fff"/><circle cx="111.2" cy="90.6" r="1" fill="#fff"/>
+<path d="M96 96Q93 104 95 107Q97 108 99 107" fill="none" stroke="#ccab92" stroke-width="1.8" stroke-linecap="round"/>
+<circle cx="78" cy="106" r="9" fill="url(#blush)"/><circle cx="114" cy="106" r="9" fill="url(#blush)"/>
+<path d="M88 114Q96 121 104 114Q96 117 88 114Z" fill="#a18773"/>
+<g fill="none" stroke="#3a332e" stroke-width="2"><rect x="72" y="84" width="20" height="16" rx="7"/><rect x="100" y="84" width="20" height="16" rx="7"/><path d="M92 91Q96 88 100 91M72 90L65 88M120 90L127 88"/></g>
 </svg>
