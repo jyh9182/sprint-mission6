@@ -203,7 +203,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-detail-image__img{width:var(--lc-image-detail);height:var(--lc-image-detail);flex-shrink:0;object-fit:cover;border-radius:var(--lc-radius-compact);background:var(--lc-surface)}
 .lc-detail-image__meta{display:flex;flex-direction:column;gap:var(--lc-space-2);min-width:0}
 .lc-detail-image__name,.lc-detail-image__size{font-size:12px;line-height:18px;color:var(--lc-muted);overflow-wrap:anywhere}
-/* ── 10단계 앱 홈(첫 화면 /): 다가오는 레슨 · 강사 예시. Figma 01_Home_Reference(23:67)의 카드 톤(20px radius·민트 배지)을 따른다 ── */
+/* ── 앱 홈(첫 화면 /): 다가오는 레슨 · 레슨 가능한 강사. Figma 01_Home_Reference(23:67)의 카드 톤(20px radius·민트 배지)을 따른다 ── */
 :root{--lc-mint:#ddf8ef;--lc-mint-ink:#08795e;--lc-home-photo-width:96px;--lc-home-photo-height:112px}
 .lc-home-header{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:var(--lc-header-height);padding:var(--lc-space-2) 0}
 .lc-home-header__title{font-size:22px;line-height:30px;font-weight:700;letter-spacing:-.6px}
@@ -227,3 +227,35 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-home-instructor__photo{width:var(--lc-home-photo-width);height:var(--lc-home-photo-height);flex-shrink:0;object-fit:cover;border-radius:var(--lc-radius-compact);background:var(--lc-surface)}
 .lc-home-instructor__info{display:flex;flex-direction:column;align-items:flex-start;gap:var(--lc-space-1);min-width:0}
 .lc-home-badge{display:inline-flex;align-items:center;height:24px;padding:0 var(--lc-space-2);border-radius:var(--lc-radius-full);background:var(--lc-mint);color:var(--lc-mint-ink);font-size:12px;line-height:18px;font-weight:700}
+/* 홈 강사 목록(가상 강사 10명) */
+.lc-home-section__count{font-size:14px;line-height:21px;font-weight:500;color:var(--lc-muted)}
+.lc-home-instructors{list-style:none;margin:0;padding:0;display:grid;gap:var(--lc-space-3)}
+.lc-home-instructors>li{display:flex;min-width:0}
+.lc-home-instructor{flex:1 1 auto}
+.lc-home-instructor .lc-home-card__action{margin-top:auto}
+.lc-home-instructor__price{font-size:14px;line-height:21px;font-weight:700;color:var(--lc-ink)}
+.lc-home-instructor__intro{font-size:13px;line-height:20px;color:var(--lc-ink);overflow-wrap:anywhere}
+/* ── 태블릿 가로(1024px 이상) — 스마트폰 세로 배치는 그대로 두고 넓은 화면에서만 배치를 바꾼다 ──
+   · 내비가 있는 화면(홈·예약 목록, .lc-app--nav): 하단 내비 → 왼쪽 사이드바, 콘텐츠는 2열 그리드
+   · 상세·생성·수정: 가운데 정렬한 넓은 단일 열(상세 정보·메모 카드는 2열) */
+:root{--lc-sidebar-width:232px;--lc-tablet-gutter:40px;--lc-tablet-column:760px;--lc-tablet-card-min:300px}
+@media(min-width:1024px){
+  body{background:var(--lc-surface)}
+  .lc-app{max-width:var(--lc-tablet-column)}
+  .lc-app__top,.lc-list-viewport,.lc-detail-viewport,.lc-form-viewport,.lc-pagination{padding-left:var(--lc-tablet-gutter);padding-right:var(--lc-tablet-gutter)}
+  .lc-detail-footer{padding-left:var(--lc-tablet-gutter);padding-right:var(--lc-tablet-gutter);padding-bottom:var(--lc-space-6)}
+  .lc-app--nav{max-width:none;grid-template-columns:var(--lc-sidebar-width) minmax(0,1fr)}
+  .lc-app--nav>*{grid-column:2}
+  .lc-app--nav>.lc-bottom-nav{grid-column:1;grid-row:1/-1}
+  .lc-bottom-nav{min-height:0;border-top:0;border-right:var(--lc-stroke) solid var(--lc-nav-border);padding:calc(var(--lc-header-height) + var(--lc-space-6)) var(--lc-space-4) var(--lc-space-6)}
+  .lc-bottom-nav ul{flex-direction:column;justify-content:flex-start;gap:var(--lc-space-1)}
+  .lc-bottom-nav__tab{flex-direction:row;justify-content:flex-start;gap:var(--lc-space-3);width:100%;min-height:var(--lc-hit-target);padding:0 var(--lc-space-3);font-size:15px;line-height:22px}
+  .lc-bottom-nav__tab[data-active]{background:var(--lc-surface);font-weight:700}
+  .lc-header{max-width:none}
+  .lc-home{gap:32px}
+  .lc-home-instructors,.lc-booking-list{grid-template-columns:repeat(auto-fill,minmax(var(--lc-tablet-card-min),1fr));gap:var(--lc-space-4)}
+  .lc-app--nav .lc-list-cta{width:auto;min-width:240px}
+  .lc-chips{grid-template-columns:repeat(5,96px)}
+  .lc-detail-content{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .lc-detail-heading,.lc-detail-manage{grid-column:1/-1}
+}

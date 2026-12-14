@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 
 // 10단계 통합(design/handoff.md §3, design/qa-checklist.md A·B·D·F).
-// 앱 홈 `/`의 다가오는 레슨(실제 v2 데이터) · 강사 예시 → `/bookings/new?offerId=` 사전 선택 진입 ·
+// 앱 홈 `/`의 다가오는 레슨(실제 v2 데이터) · 강사 카드 → `/bookings/new?offerId=` 사전 선택 진입 ·
 // 잘못된 offerId · 진입 문맥별 뒤로가기 · 생성 용량 초과 문구(선택 이미지 있음) · 390/320 레이아웃·키보드를 검사한다.
 const base = process.env.LANDING_TEST_URL || 'http://localhost:3100';
 const KEY = 'lessonconnect:bookings:v2';
@@ -122,12 +122,13 @@ test('홈: 다른 탭에서 예약을 취소하면 다가오는 레슨이 갱신
   await other.close();
 });
 
-test('강사 예시 → 상품만 사전 선택된 생성 폼, 뒤로가기는 홈', async ({ page }) => {
+test('강사 카드 → 상품만 사전 선택된 생성 폼, 뒤로가기는 홈', async ({ page }) => {
   const failures = watchErrors(page);
   await openHome(page, storeOf([]));
   const instructor = page.getByRole('article', { name: '김민준 선생님' });
-  await expect(instructor.getByText('예시 강사', { exact: true })).toBeVisible();
-  await expect(instructor.getByText(/AI 매칭 결과·후기·검증 내역이 아니에요/)).toBeVisible();
+  await expect(instructor.getByText('기타', { exact: true })).toBeVisible();
+  await expect(instructor.getByText('60분 · 1회 50,000원')).toBeVisible();
+  await expect(page.getByText(/예시/)).toHaveCount(0);
   await expect(page.getByText(/AI 매칭 9\d%|★/)).toHaveCount(0);
   await instructor.getByRole('link', { name: '이 강사와 레슨하기' }).click();
   await expect(page).toHaveURL(url(`/bookings/new?offerId=${OFFER}&from=home`));
@@ -237,11 +238,11 @@ test('홈 레이아웃·내비·키보드: 390/320 가로 넘침 없음, 홈 탭
     await expect(nav.getByRole('link', { name: '홈' })).toHaveAttribute('aria-current', 'page');
     await expect(nav.getByRole('link', { name: '예약' })).toHaveAttribute('href', '/bookings');
     await expect(nav.getByRole('link')).toHaveCount(2); // 찾기·마이는 준비 중(링크 아님)
-    const photo = page.getByRole('img', { name: '기타를 든 김민준 선생님의 예시 프로필' });
+    const photo = page.getByRole('img', { name: '김민준 선생님 프로필 사진' });
     await expect(photo).toBeVisible();
     expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
   }
-  const cta = page.getByRole('link', { name: '이 강사와 레슨하기' });
+  const cta = page.getByRole('link', { name: '이 강사와 레슨하기' }).first();
   for (let i = 0; i < 12; i += 1) {
     await page.keyboard.press('Tab');
     if (await cta.evaluate((el) => el === document.activeElement)) break;
@@ -267,3 +268,36 @@ test('정적 경로 직접 진입·새로고침: 앱 홈 /, 상세·수정 ?id=,
   await page.goto(url(`/bookings/detail?id=${randomUUID()}`));
   await expect(page.getByText(/찾을 수 없어요/).first()).toBeVisible();
 });
+
+// 태블릿 가로(1180×820, 1024×768): 하단 내비가 왼쪽 사이드바가 되고 카드가 2열 이상으로 놓인다.
+for (const [width, height] of [[1180, 820], [1024, 768]] as const) {
+  test(`태블릿 가로 ${width}×${height}: 사이드바 내비, 강사·예약 카드 2열, 가로 넘침 없음`, async ({ page }) => {
+    const failures = watchErrors(page);
+    await openHome(page, storeOf([booking(), booking({ date: seoulDate(Date.now() + 9 * DAY) })]), width, height);
+    await expectNoHorizontalOverflow(page);
+    const nav = page.getByRole('navigation', { name: '앱 메뉴' });
+    const navBox = (await nav.boundingBox())!;
+    const main = (await page.locator('.lc-home').boundingBox())!;
+    expect(navBox.x).toBe(0);
+    expect(navBox.height).toBeGreaterThan(height - 2);
+    expect(main.x).toBeGreaterThanOrEqual(navBox.x + navBox.width);
+    await expect(page.getByRole('article', { name: /선생님$/ })).toHaveCount(10);
+    const cards = page.locator('.lc-home-instructors > li');
+    const [a, b] = [(await cards.nth(0).boundingBox())!, (await cards.nth(1).boundingBox())!];
+    expect(Math.abs(a.y - b.y)).toBeLessThan(1);
+    expect(b.x).toBeGreaterThan(a.x + a.width);
+
+    await nav.getByRole('link', { name: '예약' }).click();
+    await expect(page).toHaveURL(url('/bookings'));
+    await expectNoHorizontalOverflow(page);
+    const list = page.locator('.lc-booking-list > li');
+    await expect(list).toHaveCount(2);
+    const [c, d] = [(await list.nth(0).boundingBox())!, (await list.nth(1).boundingBox())!];
+    expect(Math.abs(c.y - d.y)).toBeLessThan(1);
+
+    await list.nth(0).getByRole('link').click();
+    await expect(page.getByRole('heading', { name: '김민준 선생님과의 레슨' })).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+    expect(failures).toEqual([]);
+  });
+}

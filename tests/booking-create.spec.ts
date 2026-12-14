@@ -58,7 +58,7 @@ async function expectNoHorizontalOverflow(page: Page) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 }
 
-test('진입: 오류 없음, 상품 미선택이면 종속 필드·CTA 비활성, 데모 안내 표시', async ({ page }) => {
+test('진입: 오류 없음, 상품 미선택이면 종속 필드·CTA 비활성, 저장 위치 안내 표시', async ({ page }) => {
   const failures = watchErrors(page);
   await openNew(page, null); // 최초 방문: 시드 1건 생성
   await expect(page.getByRole('heading', { level: 1, name: '새 레슨 예약' })).toBeVisible();
@@ -67,15 +67,14 @@ test('진입: 오류 없음, 상품 미선택이면 종속 필드·CTA 비활성
   for (const label of ['날짜 (필수)', '시작 시간 (필수)', '레슨 공간 (필수)']) await expect(field(page, label)).toBeDisabled();
   await expect(submit(page)).toBeDisabled();
   await expect(page.getByText('레슨을 선택하면 악기·장르·길이와 가능한 공간을 볼 수 있어요.')).toBeVisible();
-  await expect(page.getByText('표시된 일정·공간은 데모 선택 항목이며 실제 예약 가능 여부를 확인하지 않아요.')).toBeAttached();
-  await expect(page.getByText('이 기기의 이 브라우저에 예약 내용이 저장돼요. 실제 강사·공간 예약은 확정되지 않아요.')).toBeAttached();
+  await expect(page.getByText('예약 내용은 이 기기의 이 브라우저에 저장돼요.')).toBeAttached();
   for (const banned of ['예약 가능', '공간 확보 완료', '강사 확정', '예약 확정']) {
     expect(await page.locator('.lc-app').evaluate((el, t) => (el.textContent ?? '').replace('실제 예약 가능 여부', '').includes(t), banned)).toBe(false);
   }
 
   // 상품 선택 → 읽기 전용 요약과 카탈로그 옵션만
   await field(page, '강사 · 레슨 (필수)').selectOption('offer-kim-guitar-60');
-  await expect(page.getByRole('group', { name: '선택한 레슨 요약' })).toHaveText('기타 · Rock / Blues레슨 길이 60분 · 예시 50,000원');
+  await expect(page.getByRole('group', { name: '선택한 레슨 요약' })).toHaveText('기타 · Rock / Blues레슨 길이 60분 · 1회 50,000원');
   expect(await field(page, '시작 시간 (필수)').locator('option:not([value=""])').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).toEqual(['18:00', '19:00', '20:00', '21:00']);
   expect(await field(page, '레슨 공간 (필수)').locator('option:not([value=""])').allTextContents()).toEqual([
     '동탄 스튜디오 · A 레슨실 (기타·앰프)', '동탄 스튜디오 · B 레슨실 (기타·앰프)', '동탄 스튜디오 · C 레슨실 (기타)',
@@ -359,7 +358,7 @@ test('레이아웃: 390×844 본문만 스크롤·Header/Footer 고정, 320~1440
   const viewport = page.locator('.lc-form-viewport');
   expect(await viewport.evaluate((el) => el.scrollHeight > el.clientHeight)).toBe(true);
   await viewport.evaluate((el) => { el.scrollTop = el.scrollHeight; });
-  const note = page.getByText('이 기기의 이 브라우저에 예약 내용이 저장돼요. 실제 강사·공간 예약은 확정되지 않아요.');
+  const note = page.getByText('예약 내용은 이 기기의 이 브라우저에 저장돼요.');
   await expect(note).toBeInViewport();
   expect((await note.boundingBox())!.y + (await note.boundingBox())!.height).toBeLessThanOrEqual(box.y);
   await expect(page.getByRole('heading', { level: 1, name: '새 레슨 예약' })).toBeInViewport();

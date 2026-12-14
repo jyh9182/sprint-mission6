@@ -90,7 +90,7 @@ test('상세 → 예약 수정: 저장된 값으로 채움, 확인 체크만 비
   await expect(field(page, '레슨 공간 (필수)')).toHaveValue('space-dongtan-b');
   await expect(field(page, '메모 (선택)')).toHaveValue('레슨 전에 연습할 곡을 상담하고 싶어요.');
   await expect(ack(page)).not.toBeChecked();
-  await expect(page.getByRole('group', { name: '선택한 레슨 요약' })).toHaveText('기타 · Rock / Blues레슨 길이 60분 · 예시 50,000원');
+  await expect(page.getByRole('group', { name: '선택한 레슨 요약' })).toHaveText('기타 · Rock / Blues레슨 길이 60분 · 1회 50,000원');
   await expect(page.getByText(UNCHANGED)).toBeVisible();
   await expect(save(page)).toBeDisabled();
   await expect(cancelEdit(page)).toBeEnabled();

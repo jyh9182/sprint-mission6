@@ -304,7 +304,7 @@ function ListLayout({
   onViewportScroll?: (top: number) => void;
 }) {
   return (
-    <div className="lc-app lc-app--list">
+    <div className="lc-app lc-app--list lc-app--nav">
       <div className="lc-app__top">
         {top ?? <ListTop ready={false} flash={null} />}
         {controls}

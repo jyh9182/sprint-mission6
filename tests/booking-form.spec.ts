@@ -97,9 +97,9 @@ test('상품 변경은 날짜·시간·공간을 지우고 메모·체크는 유
   expect(changeOffer(valid, valid.offerId)).toBe(valid);
 });
 
-test('상품 요약은 카탈로그 값과 일치하고 가격은 예시로 표시', () => {
+test('상품 요약은 카탈로그 값과 일치하고 1회 가격을 표시', () => {
   expect(offerSummaryTitle(catalog.offers[0])).toBe('기타 · Rock / Blues');
-  expect(offerSummaryDetail(catalog.offers[0])).toBe('레슨 길이 60분 · 예시 50,000원');
+  expect(offerSummaryDetail(catalog.offers[0])).toBe('레슨 길이 60분 · 1회 50,000원');
 });
 
 test('저장 실패 매핑: 어떤 실패도 성공으로 바꾸지 않음', () => {

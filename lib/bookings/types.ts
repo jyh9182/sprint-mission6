@@ -15,6 +15,10 @@ export type GenreId = (typeof GENRE_IDS)[number];
 export interface InstructorReference {
   id: string;
   name: string;
+  /** 프로필 이미지 경로(public 기준). 가상 인물 일러스트다. */
+  photoSrc: string;
+  /** 카드에 보이는 한 줄 소개. 레슨 방식만 적고 경력·후기·실적은 적지 않는다. */
+  intro: string;
   active: boolean;
 }
 

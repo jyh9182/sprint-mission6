@@ -89,9 +89,14 @@ export function offerSummaryTitle(offer: LessonOfferReference): string {
   return `${offer.instrumentLabel} · ${formatGenres(offer.genres).split(' · ').join(' / ')}`;
 }
 
-/** 상품 요약 둘째 줄: `레슨 길이 60분 · 예시 50,000원`. 가격은 예시임을 항상 밝힌다. */
+/** 상품 요약 둘째 줄: `레슨 길이 60분 · 1회 50,000원`. */
 export function offerSummaryDetail(offer: LessonOfferReference): string {
-  return `레슨 길이 ${offer.durationMinutes}분 · 예시 ${offer.examplePriceKRW.toLocaleString('ko-KR')}원`;
+  return `레슨 길이 ${offer.durationMinutes}분 · 1회 ${formatPrice(offer.examplePriceKRW)}`;
+}
+
+/** `50000` → `50,000원`. */
+export function formatPrice(krw: number): string {
+  return `${krw.toLocaleString('ko-KR')}원`;
 }
 
 // ---------------------------------------------------------------------------

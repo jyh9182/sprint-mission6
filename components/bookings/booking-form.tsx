@@ -397,7 +397,7 @@ export function BookingForm({
               value={values.spaceId}
               disabled={dependentDisabled}
               error={errors.spaceId}
-              help="선택한 상품에서 이용 가능한 데모 공간"
+              help="선택한 레슨을 진행할 수 있는 공간"
               onChange={(e) => update({ spaceId: e.target.value }, ['spaceId'])}
               onBlur={() => handleBlur('spaceId')}
             >
@@ -407,7 +407,6 @@ export function BookingForm({
               {values.spaceId && !spaces.some((s) => s.id === values.spaceId) ? <option value={values.spaceId} disabled>{unavailableLabels?.space ? `${unavailableLabels.space} (현재 선택할 수 없음)` : '현재 선택할 수 없는 공간'}</option> : null}
             </Select>
 
-            <p className="lc-form-note">표시된 일정·공간은 데모 선택 항목이며 실제 예약 가능 여부를 확인하지 않아요.</p>
 
             <Textarea
               id={ids.memo}
@@ -455,7 +454,7 @@ export function BookingForm({
               </Button>
             ) : null}
 
-            <p className="lc-form-note">이 기기의 이 브라우저에 예약 내용이 저장돼요. 실제 강사·공간 예약은 확정되지 않아요.</p>
+            <p className="lc-form-note">예약 내용은 이 기기의 이 브라우저에 저장돼요.</p>
           </fieldset>
         </form>
       </div>
