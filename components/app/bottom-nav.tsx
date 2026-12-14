@@ -3,7 +3,7 @@ import { BOOKINGS_HREF, HOME_HREF } from '@/lib/bookings/routes';
 
 /**
  * 앱 하단 내비게이션. Figma "Bottom Navigation"(30:126).
- * - 홈: 10단계 앱 홈 `/home`(예약 현황). 서비스 소개 랜딩 `/`와 구분한다(design/handoff.md §3).
+ * - 홈: 10단계 앱 홈 `/`(예약 현황). 첫 화면이다.
  * - 예약: 예약 목록 `/bookings`
  * - 찾기·마이: 목적지가 없어 링크를 만들지 않고 "준비 중"으로 표시(누르면 아무 동작 없음)
  * 선택된 탭만 진한 아이콘을 쓴다.

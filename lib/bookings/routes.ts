@@ -46,8 +46,8 @@ export function bookingEditHref(id: BookingId, context?: ListQuery): string {
 // 10단계: 앱 홈과 강사 진입 생성(design/handoff.md §3)
 // ---------------------------------------------------------------------------
 
-/** 앱 홈. `/`는 서비스 소개 랜딩으로 유지하고, 예약 현황을 보여주는 앱 홈은 별도 경로에 둔다. */
-export const HOME_HREF = '/home';
+/** 앱 홈. 서비스 소개 랜딩을 없애고 첫 화면 `/`에 예약 현황을 보여주는 앱 홈을 둔다. */
+export const HOME_HREF = '/';
 
 /** 생성 화면이 사전 선택으로 받는 상품 ID 쿼리 이름. 날짜·시각·공간·확인 체크는 전달하지 않는다. */
 export const OFFER_ID_PARAM = 'offerId';

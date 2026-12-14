@@ -14,7 +14,7 @@ import { useBookings, type BookingsState } from '@/lib/bookings/use-bookings';
 import { useNow } from '@/lib/bookings/use-now';
 import type { BookingCatalog } from '@/lib/bookings/types';
 
-// 10단계 앱 홈 `/home`. Figma 01_Home_Reference(23:67)의 `다가오는 레슨`·추천 강사 영역을 실제 데이터 범위로 줄여 구현한다.
+// 10단계 앱 홈(첫 화면 `/`). Figma 01_Home_Reference(23:67)의 `다가오는 레슨`·추천 강사 영역을 실제 데이터 범위로 줄여 구현한다.
 // - 다가오는 레슨: useBookings()의 검증된 v2 데이터에서 서울 시각 기준 다음 예정 1건만 계산한다(Figma 고정 날짜 사용 안 함).
 // - 강사: 현재 예약 가능한 카탈로그 상품(김민준 기타 60분)만 예시로 보이고 `/bookings/new?offerId=`로 사전 선택 진입한다.
 //   Figma의 AI 매칭률·별점·후기 수·검증 배지·이지은/박도현 카드는 실제 근거가 없어 옮기지 않는다(CLAUDE.md 허위 후기·실적 금지).
@@ -50,8 +50,7 @@ export function AppHomeScreen() {
         </section>
 
         <p className="lc-list-footnote">
-          예약은 이 브라우저에만 저장되는 데모예요. 실제 AI 추천·결제·강사 일정 확정은 진행되지 않아요.{' '}
-          <Link href="/" className="lc-home-link lc-focus-ring">서비스 소개 보기</Link>
+          예약은 이 브라우저에만 저장되는 데모예요. 실제 AI 추천·결제·강사 일정 확정은 진행되지 않아요.
         </p>
       </div>
       <BottomNav current="home" />

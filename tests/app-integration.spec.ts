@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 
 // 10단계 통합(design/handoff.md §3, design/qa-checklist.md A·B·D·F).
-// 앱 홈 `/home`의 다가오는 레슨(실제 v2 데이터) · 강사 예시 → `/bookings/new?offerId=` 사전 선택 진입 ·
+// 앱 홈 `/`의 다가오는 레슨(실제 v2 데이터) · 강사 예시 → `/bookings/new?offerId=` 사전 선택 진입 ·
 // 잘못된 offerId · 진입 문맥별 뒤로가기 · 생성 용량 초과 문구(선택 이미지 있음) · 390/320 레이아웃·키보드를 검사한다.
 const base = process.env.LANDING_TEST_URL || 'http://localhost:3100';
 const KEY = 'lessonconnect:bookings:v2';
@@ -41,7 +41,7 @@ async function seed(page: Page, raw: string | null, width = 390, height = 844) {
 
 async function openHome(page: Page, raw: string | null, width = 390, height = 844) {
   await seed(page, raw, width, height);
-  await page.goto(url('/home'));
+  await page.goto(url('/'));
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator('.lc-home')).not.toHaveAttribute('aria-busy', 'true');
 }
@@ -116,7 +116,7 @@ test('홈: 다른 탭에서 예약을 취소하면 다가오는 레슨이 갱신
   await openHome(page, storeOf([b]));
   await expect(upcoming(page).getByRole('link', { name: /다가오는 레슨/ })).toBeVisible();
   const other = await context.newPage();
-  await other.goto(url('/home'));
+  await other.goto(url('/'));
   await other.evaluate(([key, value]) => localStorage.setItem(key, value), [KEY, storeOf([{ ...b, status: 'cancelled', cancelledAt: b.updatedAt }])] as const);
   await expect(upcoming(page).getByText('예정된 레슨이 없어요')).toBeVisible();
   await other.close();
@@ -141,7 +141,7 @@ test('강사 예시 → 상품만 사전 선택된 생성 폼, 뒤로가기는 �
 
   // 사전 선택만으로는 미저장 변경이 아니다 → 확인 없이 홈으로
   await page.getByRole('button', { name: '홈으로 돌아가기' }).click();
-  await expect(page).toHaveURL(url('/home'));
+  await expect(page).toHaveURL(url('/'));
   expect(failures).toEqual([]);
 });
 
@@ -162,7 +162,7 @@ test('강사 진입 생성: 입력 후 뒤로가기는 이탈 확인, 저장하�
   await ack(page).check();
   await page.locator('.lc-detail-footer').getByRole('button', { name: '예약하기' }).click();
   await expect(page).toHaveURL(/\/bookings\/detail\?id=[0-9a-f-]{36}$/);
-  await page.goto(url('/home'));
+  await page.goto(url('/'));
   const card = upcoming(page).getByRole('link', { name: /다가오는 레슨/ });
   await expect(card).toContainText('B 레슨실');
   await expect(card).toContainText('20:00–21:00');
@@ -252,10 +252,10 @@ test('홈 레이아웃·내비·키보드: 390/320 가로 넘침 없음, 홈 탭
   expect(failures).toEqual([]);
 });
 
-test('정적 경로 직접 진입·새로고침: /home, 상세·수정 ?id=, 없는 ID', async ({ page }) => {
+test('정적 경로 직접 진입·새로고침: 앱 홈 /, 상세·수정 ?id=, 없는 ID', async ({ page }) => {
   const b = booking();
   await seed(page, storeOf([b]));
-  await page.goto(url('/home'));
+  await page.goto(url('/'));
   await page.reload();
   await expect(upcoming(page).getByRole('link', { name: /다가오는 레슨: 김민준 선생님/ })).toBeVisible();
   await page.goto(url(`/bookings/detail?id=${b.id}`));
@@ -267,33 +267,3 @@ test('정적 경로 직접 진입·새로고침: /home, 상세·수정 ?id=, 없
   await page.goto(url(`/bookings/detail?id=${randomUUID()}`));
   await expect(page.getByText(/찾을 수 없어요/).first()).toBeVisible();
 });
-
-// 10단계 후속: 랜딩(/)에서 앱 홈으로 들어가는 입구. 승인된 랜딩 구성은 그대로 두고 링크만 추가했다.
-for (const width of [320, 390, 768, 1440]) {
-  test(`랜딩 → 앱 홈 입구 ${width}: 메뉴 '내 예약'·히어로 '예약 데모 보기'`, async ({ page }) => {
-    const failures = watchErrors(page);
-    await seed(page, storeOf([booking()]), width, 900);
-    await page.goto(base);
-    await page.evaluate(() => document.fonts.ready);
-    await expectNoHorizontalOverflow(page);
-
-    const hero = page.locator('.hero').getByRole('link', { name: '예약 데모 보기' });
-    await expect(hero).toHaveAttribute('href', '/home');
-
-    if (width < 768) {
-      await page.getByRole('button', { name: '메뉴 열기' }).click();
-      const menu = page.getByRole('navigation', { name: '모바일 메뉴' });
-      await menu.getByRole('link', { name: '내 예약' }).click();
-    } else {
-      await page.getByRole('navigation', { name: '주요 메뉴' }).getByRole('link', { name: '내 예약' }).click();
-    }
-    await expect(page).toHaveURL(url('/home'));
-    await expect(upcoming(page).getByRole('link', { name: /다가오는 레슨: 김민준 선생님/ })).toBeVisible();
-
-    await page.goBack();
-    await expect(page).toHaveURL(url('/'));
-    await hero.click();
-    await expect(page).toHaveURL(url('/home'));
-    expect(failures).toEqual([]);
-  });
-}

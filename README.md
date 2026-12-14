@@ -1,6 +1,6 @@
 # 레슨커넥트AI — 음악 레슨 예약 데모
 
-음악 취향과 일정에 맞는 강사를 찾는 서비스 **레슨커넥트AI**의 소개 랜딩페이지와 **로컬 데모 예약(CRUD)** 앱입니다.
+음악 취향과 일정에 맞는 강사를 찾는 서비스 **레슨커넥트AI**의 **로컬 데모 예약(CRUD)** 프로토타입 앱입니다. 첫 화면(`/`)은 앱 홈입니다.
 Next.js 정적 export로 만들었고, 예약 데이터는 브라우저 LocalStorage에만 저장합니다.
 
 > **데모 범위**: 실제 AI 추천, 강사·공간 실시간 가용성, 결제·환불, 로그인, 서버 예약, 문자 발송은 구현하지 않았습니다.
@@ -10,8 +10,7 @@ Next.js 정적 export로 만들었고, 예약 데이터는 브라우저 LocalSto
 
 | 경로 | 내용 |
 |---|---|
-| `/` | 서비스 소개 랜딩(헤더 → 히어로 → 기능 카드 → 이용 방법 → CTA → 푸터). `서비스 체험하기`는 저장하지 않는 악기 선택 Dialog를 엽니다. 헤더 메뉴 `내 예약`과 히어로의 `예약 데모 보기`로 앱 홈(`/home`)에 들어갑니다 |
-| `/home` | 앱 홈. **다가오는 레슨**(저장된 예약 중 다음 예정 1건)과 **강사 예시**(김민준 기타 60분 → 사전 선택 예약) |
+| `/` | 앱 홈(첫 화면). **다가오는 레슨**(저장된 예약 중 다음 예정 1건)과 **강사 예시**(김민준 기타 60분 → 사전 선택 예약) |
 | `/bookings` | 예약 목록. 검색(강사·악기·공간), 상태 필터, 정렬, 5개 단위 페이지. 조건은 URL 쿼리 `q`·`status`·`sort`·`page` |
 | `/bookings/new` | 예약 생성. `?offerId=offer-kim-guitar-60&from=home`으로 들어오면 상품만 사전 선택하고 뒤로가기는 홈으로 갑니다 |
 | `/bookings/detail?id={UUID}` | 예약 상세. 예정 예약은 수정·취소, 종료·취소된 예약은 기록 삭제 |
@@ -105,7 +104,11 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npm test
 
 원래 과제의 Supabase DB·Storage·Auth·RLS와 Server Actions는 LocalStorage, Data URL, 클라이언트 저장소 함수로 대체했습니다. 서버 데이터 처리 요건을 충족한 구현이 아닙니다.
 
-## QA 결과 (2026-11-13, Claude 실행)
+## QA 결과
+
+**2026-12-14 랜딩 제거 후(Claude 실행)**: 서비스 소개 랜딩과 `/home` 경로를 없애고 앱 홈을 `/`로 옮겼습니다. `npm run typecheck`·`npm run build` 통과(`/`, `/bookings`, `/bookings/new`, `/bookings/detail`, `/bookings/edit`, `/_not-found` 정적 생성). 랜딩 전용 CSS·이미지·`lucide-react` 의존성도 정리했습니다. Playwright(개발 서버 `localhost:3000`, Chromium) **152/152 통과**. 정적 빌드 `out/` 서빙 테스트는 다시 실행하지 않았습니다.
+
+아래는 2026-11-13 기록입니다(랜딩·`/home`이 있던 시점).
 
 | 검사 | 결과 |
 |---|---|
@@ -132,17 +135,17 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npm test
 ## 알려진 제한
 
 - Figma 앱 홈의 AI 매칭률, 별점·후기 수, 강사 검증 배지, 이지은·박도현 추천 카드는 근거 데이터가 없어 구현하지 않았습니다. 홈에는 예약할 수 있는 상품(김민준)만 "예시 강사"로 표시합니다.
-- Figma의 음악 취향 1~5/5 단계, AI 추천 결과, 강사 상세 화면은 아직 실제 라우트가 없습니다. 랜딩의 체험 Dialog는 저장되지 않는 데모입니다.
-- 강사 진입 생성의 뒤로가기는 Figma(강사 상세)와 달리 `/home`으로 갑니다. 강사 상세 화면이 없기 때문입니다.
+- Figma의 음악 취향 1~5/5 단계, AI 추천 결과, 강사 상세 화면은 아직 실제 라우트가 없습니다.
+- 강사 진입 생성의 뒤로가기는 Figma(강사 상세)와 달리 앱 홈(`/`)으로 갑니다. 강사 상세 화면이 없기 때문입니다.
 - 같은 시간대 중복 검사는 이 브라우저에 저장된 예약끼리만 합니다. 실제 강사·공간 일정과 비교하지 않습니다.
-- 랜딩(`/`)의 앱 입구(헤더 `내 예약`, 히어로 `예약 데모 보기`)는 승인된 Figma 랜딩 시안에 없는 추가 요소입니다(사용자 승인 후 추가).
+- 승인된 Figma의 서비스 소개 랜딩(Desktop·Mobile) 시안은 사용자 요청으로 구현에서 제거했습니다(2026-12-14).
 
 ## 배포
 
 `next.config.ts`가 `output: 'export'`라서 `npm run build` 결과인 `out/`을 그대로 정적 호스팅에 올리면 됩니다. 서버 런타임과 환경 변수는 필요 없습니다.
 
 - **Figma Make**: `.figma/make/deploy`(production), `.figma/make/deploy-preview`가 build 후 `figma make deploy --build-dir out`을 실행합니다. 사용자 승인 전에는 실행하지 않습니다.
-- **Vercel**: 저장소에 `vercel.json`과 `.vercel` 연결 정보가 없습니다. 연결한다면 Framework Preset은 Next.js, Build Command는 `npm run build`, Install Command는 `npm ci`, Node.js 24, 환경 변수는 없음으로 설정하면 됩니다. 배포 후 직접 URL 새로고침(`/home`, `/bookings/detail?id=…`)과 이미지를 포함한 CRUD를 배포 주소에서 다시 확인해야 합니다. preview와 production은 origin이 달라 예약 데이터가 따로 저장됩니다.
+- **Vercel**: 저장소에 `vercel.json`과 `.vercel` 연결 정보가 없습니다. 연결한다면 Framework Preset은 Next.js, Build Command는 `npm run build`, Install Command는 `npm ci`, Node.js 24, 환경 변수는 없음으로 설정하면 됩니다. 배포 후 직접 URL 새로고침(`/`, `/bookings/detail?id=…`)과 이미지를 포함한 CRUD를 배포 주소에서 다시 확인해야 합니다. preview와 production은 origin이 달라 예약 데이터가 따로 저장됩니다.
 - GitHub 원격 `origin`은 `https://github.com/jyh9182/sprint-mission6.git`이며 기본 브랜치는 `main`입니다. 이전 저장소(`sprint-mission5`)는 `mission5` 원격으로 연결만 남아 있고, 9단계까지만 들어 있습니다.
 
 ## 프로젝트 구조
