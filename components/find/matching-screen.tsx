@@ -50,24 +50,29 @@ export function MatchingScreen() {
           </div>
         ) : (
           <>
-            <p className="lc-matching__eyebrow">당신을 위한 음악의 시작</p>
-            <h1 className="lc-matching__title">회원님과 잘 맞는<br />강사를 찾고 있어요</h1>
-            <p className="lc-matching__description">음악 취향과 레슨 조건을<br />함께 살펴보고 있어요.</p>
-            <div className="lc-matching__visual" aria-hidden="true">
-              <span className="lc-matching__blob lc-matching__blob--peach" />
-              <span className="lc-matching__blob lc-matching__blob--mint" />
-              <span className="lc-matching__circle"><img src="/assets/ui/music-note.svg" alt="" width={64} height={64} /></span>
+            {/* 스마트폰은 display:contents로 기존 세로 순서 그대로, 태블릿 가로는 왼쪽 제목 + 오른쪽 진행 상황 */}
+            <div className="lc-matching__intro">
+              <p className="lc-matching__eyebrow">당신을 위한 음악의 시작</p>
+              <h1 className="lc-matching__title">회원님과 잘 맞는<br />강사를 찾고 있어요</h1>
+              <p className="lc-matching__description">음악 취향과 레슨 조건을<br />함께 살펴보고 있어요.</p>
             </div>
-            <ol className="lc-matching__steps" role="status" aria-live="polite">
-              {STEPS.map((label, i) => (
-                <li key={label} data-done={i < done || undefined}>
-                  {i < done ? <img src="/assets/ui/check-small.svg" alt="" width={18} height={18} /> : <img className="lc-spinner" src="/assets/ui/loading.svg" alt="" width={18} height={18} />}
-                  <span>{label}{i < done ? ' 완료' : ' 중'}</span>
-                </li>
-              ))}
-            </ol>
-            {chips.length ? <ul className="lc-chip-row" aria-label="선택한 조건">{chips.map((c) => <li key={c}>{c}</li>)}</ul> : null}
-            <FindHint>내 취향에 맞는 선생님과<br />즐거운 음악 생활을 시작해보세요.</FindHint>
+            <div className="lc-matching__main">
+              <div className="lc-matching__visual" aria-hidden="true">
+                <span className="lc-matching__blob lc-matching__blob--peach" />
+                <span className="lc-matching__blob lc-matching__blob--mint" />
+                <span className="lc-matching__circle"><img src="/assets/ui/music-note.svg" alt="" width={64} height={64} /></span>
+              </div>
+              <ol className="lc-matching__steps" role="status" aria-live="polite">
+                {STEPS.map((label, i) => (
+                  <li key={label} data-done={i < done || undefined}>
+                    {i < done ? <img src="/assets/ui/check-small.svg" alt="" width={18} height={18} /> : <img className="lc-spinner" src="/assets/ui/loading.svg" alt="" width={18} height={18} />}
+                    <span>{label}{i < done ? ' 완료' : ' 중'}</span>
+                  </li>
+                ))}
+              </ol>
+              {chips.length ? <ul className="lc-chip-row" aria-label="선택한 조건">{chips.map((c) => <li key={c}>{c}</li>)}</ul> : null}
+              <FindHint>내 취향에 맞는 선생님과<br />즐거운 음악 생활을 시작해보세요.</FindHint>
+            </div>
           </>
         )}
       </div>

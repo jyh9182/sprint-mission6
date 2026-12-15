@@ -319,7 +319,8 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-pref__chip:has(input:focus-visible){outline:var(--lc-stroke-focus) solid var(--lc-focus);outline-offset:2px}
 .lc-pref__note{font-size:12px;line-height:18px;color:var(--lc-muted)}
 .lc-matching{display:flex;flex-direction:column;align-items:center;gap:var(--lc-space-4);text-align:center}
-.lc-matching>*{flex-shrink:0}
+.lc-matching>*,.lc-matching__intro>*,.lc-matching__main>*{flex-shrink:0}
+.lc-matching__intro,.lc-matching__main{display:contents}
 .lc-matching__eyebrow{margin-top:var(--lc-space-4);font-size:12px;line-height:18px;font-weight:700;color:var(--lc-mint-ink)}
 .lc-matching__title{font-size:24px;line-height:33px;font-weight:900;letter-spacing:-.8px}
 .lc-matching__description{font-size:14px;line-height:21px;color:var(--lc-muted)}
@@ -536,31 +537,34 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
   .lc-choice-grid--3{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--lc-space-3)}
   .lc-choice-grid--genre{grid-template-columns:repeat(4,minmax(0,1fr))}
   .lc-choice-grid--2{gap:var(--lc-space-3)}
-  /* 찾기 단계: 선택 타일이 남은 세로 공간을 채운다(사진이 커지고, 기준인 4단계처럼 화면 아래까지 찬다) */
-  .lc-find__main{align-self:stretch}
-  .lc-find__main>.lc-choice-grid--3:not(.lc-choice-grid--genre){grid-template-columns:repeat(3,minmax(0,1fr))}
+  /* 찾기 단계: 오른쪽 열을 고정 높이(--lc-find-main-height)로 두고 타일·카드가 그 안을 나눠 갖는다. 다섯 단계가 같은 하단선 */
+  .lc-find__main{align-self:start;height:min(100%,var(--lc-find-main-height))}
+  .lc-choice-grid--genre{grid-template-columns:repeat(5,minmax(0,1fr))}
   .lc-find__main>.lc-choice-grid,.lc-find__main>.lc-find-group:has(.lc-choice--stack),.lc-find__main>.lc-find-group>.lc-choice-grid:has(.lc-choice--stack){flex:1 1 auto}
   .lc-find__main>.lc-choice-grid,.lc-find__main>.lc-find-group>.lc-choice-grid:has(.lc-choice--stack){grid-auto-rows:1fr}
   .lc-find__main .lc-choice--stack .lc-choice__image{flex:1 1 auto;height:0;min-height:var(--lc-find-photo-min)}
   .lc-find__main .lc-choice-grid--2:has(.lc-choice--stack){grid-template-columns:repeat(4,minmax(0,1fr))}
-  .lc-find__main .lc-choice-grid--2 .lc-choice--stack .lc-choice__text{min-height:calc(2 * 22px + 2 * 19px + 2px)}
-  .lc-find__main .lc-choice-grid--2 .lc-choice--stack .lc-choice__image{min-height:76px}
-  .lc-find__main .lc-choice__label{font-size:15px;line-height:22px}
-  .lc-find__main .lc-choice__description{font-size:13px;line-height:19px}
-  /* 4단계 조건: 지역·예산은 전체 폭, 요일·시간대는 나란히. 남는 높이는 카드가 나눠 가져 안내가 다른 단계와 같은 하단선에 온다 */
-  .lc-find__main:has(>.lc-pref){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:var(--lc-space-4)}
+  .lc-find__main .lc-choice-grid--2 .lc-choice--stack .lc-choice__text{min-height:calc(2 * 20px + 2 * 17px + 2px)}
+  /* 4단계 조건: 지역·예산은 전체 폭, 요일·시간대는 나란히 */
+  .lc-find__main:has(>.lc-pref){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:var(--lc-space-3)}
   .lc-find__main>.lc-pref:nth-of-type(1),.lc-find__main>.lc-pref:nth-of-type(4),.lc-find__main:has(>.lc-pref)>.lc-find-hint{grid-column:1/-1}
-  .lc-find__main>.lc-pref{padding:var(--lc-space-5)}
-  .lc-find__main .lc-pref__title{font-size:15px;line-height:22px}
-  .lc-find__main .lc-pref__value{font-size:18px;line-height:27px}
-  .lc-find__main .lc-pref__chip{min-height:42px;font-size:14px}
-  .lc-find__main .lc-pref__note{font-size:13px;line-height:19px}
-  :root{--lc-choice-photo:112px;--lc-choice-row-photo:80px;--lc-find-photo-min:88px}
+  .lc-find__main .lc-pref__chip{padding:0 10px}
+  .lc-find__main>.lc-pref{padding:var(--lc-space-3) var(--lc-space-4);gap:var(--lc-space-1)}
+  .lc-find__main .lc-pref__value{line-height:22px}
+  .lc-find__main{gap:var(--lc-space-4)}
+  .lc-find__main .lc-find-group__head{margin-bottom:0}
+  .lc-find__main .lc-find-hint{padding:var(--lc-space-3) var(--lc-space-4)}
+  :root{--lc-choice-photo:112px;--lc-choice-row-photo:80px;--lc-find-photo-min:64px;--lc-find-main-height:480px}
   .lc-find__prev{flex-basis:var(--lc-tablet-cta-secondary)}
   /* 찾는 중: 세로 가운데. 넘치면 위에서부터(safe) */
-  .lc-matching{justify-content:safe center}
+  /* 찾는 중: 다른 단계처럼 왼쪽 제목 + 오른쪽 진행 상황(같은 하단선) */
+  .lc-matching{display:grid;grid-template-columns:var(--lc-tablet-aside) minmax(0,1fr);column-gap:var(--lc-tablet-columns-gap);align-content:start;align-items:start;text-align:left}
+  .lc-matching__intro{display:grid;gap:var(--lc-space-2);margin-top:var(--lc-space-4)}
   .lc-matching__eyebrow{margin-top:0}
-  .lc-matching__steps,.lc-matching .lc-find-hint{max-width:560px}
+  .lc-matching__main{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:var(--lc-space-4);height:min(100%,var(--lc-find-main-height));margin-top:var(--lc-space-4)}
+  .lc-matching__main>*{flex-shrink:0;width:100%}
+  .lc-matching__main>.lc-matching__visual{width:200px}
+  .lc-matching__main>.lc-chip-row{justify-content:center}
   .lc-form-layout{display:grid;grid-template-columns:var(--lc-tablet-aside) minmax(0,1fr);column-gap:var(--lc-tablet-columns-gap);align-content:start;align-items:start}
   .lc-form-layout>*{grid-column:2}
   .lc-form-layout>.lc-form-intro{grid-column:1;grid-row:1/span 2;margin-top:var(--lc-space-4)}
@@ -584,20 +588,8 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
   .lc-book-complete__footer{flex-direction:row;justify-content:center}
   .lc-book-complete__footer .lc-button{flex:0 1 260px}
 }
-/* 태블릿 가로 중 폭 1024~1179px: 단계 화면의 오른쪽 열을 넓혀 4단계 칩이 한 줄에 들어가고 다른 단계와 같은 하단선까지만 채운다 */
+/* 태블릿 가로 중 폭 1024~1179px: 단계 화면의 오른쪽 열을 넓혀 4단계 칩이 한 줄에 들어가게 한다 */
 @media(min-width:1024px) and (max-width:1179px){
   :root{--lc-tablet-aside:210px;--lc-tablet-columns-gap:32px}
-  .lc-find__title{font-size:26px;line-height:36px}
-  .lc-find__main>.lc-pref{padding:var(--lc-space-4)}
-  .lc-find__main .lc-pref__value{font-size:16px;line-height:24px}
-  .lc-find__main .lc-pref__chip{min-height:38px;padding:0 10px;font-size:13px}
-}
-/* 태블릿 가로 중 높이 800px 이상(1180×820 등): 찾는 중 화면의 그림·체크리스트를 키워 세로를 채운다 */
-@media(min-width:1024px) and (min-height:800px){
-  .lc-matching{gap:14px}
-  .lc-matching__eyebrow{font-size:14px;line-height:20px}
-  .lc-matching__description{font-size:16px;line-height:25px}
-  .lc-matching__visual{zoom:1.2}
-  .lc-matching__steps{padding:var(--lc-space-5) var(--lc-space-6);gap:var(--lc-space-3)}
-  .lc-matching__steps li{font-size:16px;line-height:24px}
+  .lc-find__title,.lc-matching__title{font-size:26px;line-height:36px}
 }
