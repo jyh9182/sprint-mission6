@@ -51,6 +51,8 @@ export interface SpaceReference {
   studioName: string;
   roomName: string;
   equipmentLabels: string[];
+  /** 레슨실 사진(public 기준). 공간 선택 카드에만 쓰고 예약 snapshot에는 넣지 않는다. */
+  photoSrc: string;
   active: boolean;
 }
 

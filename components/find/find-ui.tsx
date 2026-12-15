@@ -6,30 +6,31 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 // 강사 찾기 단계 공통 UI — Figma 05·02·06·07 공통 Header(뒤로·진행 표시·n/5), 제목, 안내 박스, 이전/다음 Footer.
+// 예약 흐름(Figma 09·10·11, n/3)도 같은 Header·Footer를 `total`·`label`만 바꿔 쓴다.
 
 export const FIND_STEP_COUNT = 5;
 
-export function FindProgress({ step }: { step: number }) {
+export function FindProgress({ step, total = FIND_STEP_COUNT, label = '강사 찾기 진행' }: { step: number; total?: number; label?: string }) {
   return (
-    <div className="lc-find-progress" role="progressbar" aria-label="강사 찾기 진행" aria-valuemin={1} aria-valuemax={FIND_STEP_COUNT} aria-valuenow={step} aria-valuetext={`${FIND_STEP_COUNT}단계 중 ${step}단계`}>
+    <div className="lc-find-progress" role="progressbar" aria-label={label} aria-valuemin={1} aria-valuemax={total} aria-valuenow={step} aria-valuetext={`${total}단계 중 ${step}단계`}>
       <span className="lc-find-progress__track" aria-hidden="true">
-        {Array.from({ length: FIND_STEP_COUNT }, (_, i) => (
+        {Array.from({ length: total }, (_, i) => (
           <span key={i} className="lc-find-progress__dot" data-done={i < step || undefined} data-current={i === step - 1 || undefined} />
         ))}
       </span>
-      <span className="lc-find-progress__count" aria-hidden="true"><strong>{step}</strong>/{FIND_STEP_COUNT}</span>
+      <span className="lc-find-progress__count" aria-hidden="true"><strong>{step}</strong>/{total}</span>
     </div>
   );
 }
 
-export function FindHeader({ step, backHref, backLabel }: { step: number; backHref: string; backLabel: string }) {
+export function FindHeader({ step, total, label, backHref, backLabel }: { step: number; total?: number; label?: string; backHref: string; backLabel: string }) {
   const router = useRouter();
   return (
     <header className="lc-find-header">
       <Button variant="ghost" size="icon" className="lc-header__back lc-focus-ring" aria-label={backLabel} onClick={() => router.push(backHref)}>
         <img src="/assets/ui/back.svg" alt="" width={22} height={22} />
       </Button>
-      <FindProgress step={step} />
+      <FindProgress step={step} total={total} label={label} />
     </header>
   );
 }
@@ -43,8 +44,10 @@ export function FindHint({ title, children }: { title?: string; children: React.
   );
 }
 
-export function FindStep({ step, eyebrow, title, description, backHref, backLabel, prevHref, prevLabel = '이전', nextHref, nextLabel = '다음', canNext, ready, children, summary }: {
+export function FindStep({ step, total, progressLabel, eyebrow, title, description, backHref, backLabel, prevHref, prevLabel = '이전', nextHref, nextLabel = '다음', canNext, ready, children, summary }: {
   step: number;
+  total?: number;
+  progressLabel?: string;
   eyebrow?: string;
   title: React.ReactNode;
   description: string;
@@ -63,7 +66,7 @@ export function FindStep({ step, eyebrow, title, description, backHref, backLabe
   return (
     <div className="lc-app lc-find">
       <div className="lc-app__top">
-        <FindHeader step={step} backHref={backHref} backLabel={backLabel} />
+        <FindHeader step={step} total={total} label={progressLabel} backHref={backHref} backLabel={backLabel} />
       </div>
       <div className="lc-form-viewport lc-find__body">
         <div className="lc-find__intro">

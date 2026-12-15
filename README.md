@@ -15,7 +15,8 @@ Next.js 정적 export로 만들었고, 예약 데이터는 브라우저 LocalSto
 | `/` | 앱 홈(첫 화면). Figma 01_Home_Reference 순서: 히어로(`강사 찾기` → 강사 찾기 1단계) → 서비스 특징 4개 → **추천 강사**(스마트폰 3명·태블릿 가로 5명, 카드에서 강사 상세, `전체보기`) → **다가오는 레슨**(저장된 예약 중 다음 예정 1건) |
 | `/find/instrument` → `/find/taste` → `/find/goal` → `/find/preferences` → `/find/matching` | 강사 찾기 1~5단계(홈 `강사 찾기`, 하단 내비 `찾기`). 악기 → 음악 취향(최대 3개) → 목표·실력 → 지역·요일·예산 → 찾는 중. 선택 전에는 `다음`이 비활성이고 선택값은 탭을 닫기 전까지 유지됩니다 |
 | `/find/results` | 추천 강사. 선택한 조건과 실제로 겹치는 항목(악기·취향·지역·예산·목표·실력)으로 순서와 추천 이유를 보여줍니다. 매칭률·별점은 쓰지 않습니다 |
-| `/instructors/detail?offer=…&from=…` | 강사 상세. 소개·레슨 스타일·레슨 정보·공간, 강사 찾기를 마쳤으면 `회원님과 잘 맞는 이유`. `이 강사와 레슨하기` → 사전 선택 예약 |
+| `/instructors/detail?offer=…&from=…` | 강사 상세. 소개·레슨 스타일·레슨 정보·공간, 강사 찾기를 마쳤으면 `회원님과 잘 맞는 이유`. `이 강사와 레슨하기` → 예약 흐름 |
+| `/book/schedule` → `/book/space` → `/book/confirm` → `/book/complete?id=…` | 강사 상세에서 이어지는 예약 1~3단계와 완료(Figma 09~12). 달력에서 날짜·시작 시간 → 레슨실 → 예약 내용 확인(확인 체크 후 `예약하기`) → 완료. 지난 시간과 이 브라우저에 이미 예약한 시간은 고를 수 없습니다 |
 | `/instructors` | 전체 강사(홈 `전체보기`). 가상 강사 10명 카드, 카드에서 바로 사전 선택 예약(뒤로가기는 강사 목록) |
 | `/bookings` | 예약 목록. 검색(강사·악기·공간), 상태 필터, 정렬, 5개 단위 페이지. 조건은 URL 쿼리 `q`·`status`·`sort`·`page` |
 | `/bookings/new` | 예약 생성. `?offerId=offer-kim-guitar-60&from=home`으로 들어오면 상품만 사전 선택하고 뒤로가기는 홈으로 갑니다 |
@@ -111,6 +112,8 @@ PLAYWRIGHT_BROWSERS_PATH=.cache/ms-playwright npm test
 원래 과제의 Supabase DB·Storage·Auth·RLS와 Server Actions는 LocalStorage, Data URL, 클라이언트 저장소 함수로 대체했습니다. 서버 데이터 처리 요건을 충족한 구현이 아닙니다.
 
 ## QA 결과
+
+**2026-12-15 예약 흐름(Figma 09~12) 추가(Claude 실행)**: `npm run typecheck`·`npm run build` 통과(`/book/schedule`·`/book/space`·`/book/confirm`·`/book/complete` 포함 19개 정적 생성). Playwright(개발 서버 `localhost:3000`, Chromium) 전체 실행 **171 통과·1 실패**(`find-flow` 1180×820). 실패한 파일을 3회 반복하면 24/24 통과해 재현되지 않았습니다. 신규 `tests/book-flow.spec.ts` 8건 통과. 정적 빌드 `out/` 서빙 테스트는 실행하지 않았습니다.
 
 **2026-12-14 랜딩 제거 후(Claude 실행)**: 서비스 소개 랜딩과 `/home` 경로를 없애고 앱 홈을 `/`로 옮겼습니다. `npm run typecheck`·`npm run build` 통과(`/`, `/bookings`, `/bookings/new`, `/bookings/detail`, `/bookings/edit`, `/_not-found` 정적 생성). 랜딩 전용 CSS·이미지·`lucide-react` 의존성도 정리했습니다. Playwright(개발 서버 `localhost:3000`, Chromium) **152/152 통과**. 정적 빌드 `out/` 서빙 테스트는 다시 실행하지 않았습니다.
 

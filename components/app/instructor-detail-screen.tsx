@@ -8,7 +8,7 @@ import { getBookingCatalog } from '@/lib/bookings/catalog';
 import { formatPrice, selectableSpaces } from '@/lib/bookings/form';
 import { formatGenres, instructorDisplayName } from '@/lib/bookings/format';
 import {
-  FIND_HREFS, FIND_START_HREF, HOME_HREF, INSTRUCTORS_HREF, newBookingHref, parseInstructorDetail, type InstructorDetailFrom,
+  bookStepHref, FIND_HREFS, FIND_START_HREF, HOME_HREF, INSTRUCTORS_HREF, parseInstructorDetail, type InstructorDetailFrom,
 } from '@/lib/bookings/routes';
 import { matchOffer } from '@/lib/find/match';
 import { isComplete } from '@/lib/find/state';
@@ -18,6 +18,7 @@ import { selectableInstructors } from './instructor-card';
 // 강사 상세 — Figma 04_Instructor_Detail (63:305).
 // 별점·후기·경력 연수·검증 배지·찜은 근거 데이터가 없어 옮기지 않는다.
 // `회원님과 잘 맞는 이유`는 강사 찾기 단계를 모두 고른 경우에만, 실제로 일치한 항목으로 보여준다.
+// `이 강사와 레슨하기`는 예약 흐름 1단계(Figma 09 일정 선택)로 간다. 뒤로가기 목적지(`from`)를 이어 준다.
 
 const BACK: Record<InstructorDetailFrom, { href: string; label: string }> = {
   results: { href: FIND_HREFS.results, label: '추천 강사로 돌아가기' },
@@ -136,7 +137,7 @@ export function InstructorDetailScreen({ offerId, from }: { offerId: string | nu
       <footer className="lc-detail-footer">
         {ready ? (
           <Button asChild variant="appPrimary" className="lc-detail-wide">
-            <Link href={newBookingHref({ offerId: offer.id, from: 'detail' })}>{action}</Link>
+            <Link href={bookStepHref('schedule', offer.id, from)}>{action}</Link>
           </Button>
         ) : (
           <Button variant="appPrimary" className="lc-detail-wide" disabled>{action}</Button>

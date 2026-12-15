@@ -2,7 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 
 // 강사 찾기 흐름 — Figma 05 악기(1/5) → 02 취향(2/5) → 06 목표·실력(3/5) → 07 조건(4/5) → 08 찾는 중(5/5) → 03 추천 → 04 상세.
 // 홈 `강사 찾기`와 하단 내비 `찾기`가 같은 1단계로 들어가고, 선택 전 다음 비활성·최대 3개·뒤로 와도 선택 유지·
-// 실제 일치 항목 기반 추천(매칭률·별점 없음)·상세 → 예약 연결·320/390/1180 가로 넘침을 검사한다.
+// 실제 일치 항목 기반 추천(매칭률·별점 없음)·상세 → 예약 흐름(/book/schedule) 연결·320/390/1180 가로 넘침을 검사한다.
 const base = process.env.LANDING_TEST_URL || 'http://localhost:3100';
 const url = (path: string) => new URL(path, base).toString();
 const FIND_KEY = 'lessonconnect:find:v1';
@@ -135,9 +135,10 @@ test('추천 → 상세 → 예약: 실제 일치 항목으로 순서·이유를
   await expect(page.getByRole('region', { name: '레슨 정보' })).toContainText('동탄 스튜디오 · A 레슨실');
 
   await page.getByRole('link', { name: /이 강사와 레슨하기/ }).click();
-  await expect(page).toHaveURL(url('/bookings/new?offerId=offer-kim-guitar-60&from=detail'));
-  await expect(page.getByLabel('강사 · 레슨 (필수)', { exact: true })).toHaveValue('offer-kim-guitar-60');
-  await page.goBack();
+  await expect(page).toHaveURL(url('/book/schedule?offer=offer-kim-guitar-60&from=results'));
+  await expect(page.getByRole('heading', { level: 1, name: '레슨 일정을 선택해주세요' })).toBeVisible();
+  await page.getByRole('button', { name: '강사 상세로 돌아가기' }).click();
+  await expect(page).toHaveURL(url('/instructors/detail?offer=offer-kim-guitar-60&from=results'));
   await page.getByRole('button', { name: '추천 강사로 돌아가기' }).click();
   await expect(page).toHaveURL(url('/find/results'));
   await page.getByRole('link', { name: '수정하기 ›' }).click();

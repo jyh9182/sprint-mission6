@@ -377,7 +377,7 @@ test.describe('booking repository', () => {
         { ...base.spaces[0], roomName: 'A룸(리뉴얼)' },
         base.spaces[1],
         { ...base.spaces[2], active: false },
-        { id: 'space-other-d', studioName: '다른 스튜디오', roomName: 'D', equipmentLabels: [], active: true },
+        { id: 'space-other-d', studioName: '다른 스튜디오', roomName: 'D', equipmentLabels: [], photoSrc: '', active: true },
       ],
     };
     const v2 = setup({ storage, catalog: changed });

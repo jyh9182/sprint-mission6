@@ -96,3 +96,28 @@ export function parseNewBookingEntry(params: Pick<URLSearchParams, 'get' | 'has'
   const from = params.get(ENTRY_PARAM);
   return { offerId, from: ENTRY_VALUES.find((v) => v !== 'list' && v === from) ?? 'list' };
 }
+
+// ---------------------------------------------------------------------------
+// 강사 상세에서 이어지는 예약 흐름(Figma 09 일정 → 10 공간 → 11 확인 → 12 완료)
+// ---------------------------------------------------------------------------
+
+/** 단계별 경로. 상품은 `?offer=`, 강사 상세의 뒤로가기 목적지는 `from`으로 이어 간다. */
+export const BOOK_HREFS = {
+  schedule: '/book/schedule',
+  space: '/book/space',
+  confirm: '/book/confirm',
+  complete: '/book/complete',
+} as const;
+export type BookStep = Exclude<keyof typeof BOOK_HREFS, 'complete'>;
+
+export function bookStepHref(step: BookStep, offerId: string, from: InstructorDetailFrom): string {
+  return `${BOOK_HREFS[step]}?offer=${encodeURIComponent(offerId)}&from=${from}`;
+}
+
+/** 예약 단계 URL 읽기. `from`은 강사 상세와 같은 허용값만 받는다. */
+export const parseBookStep = parseInstructorDetail;
+
+/** 저장이 끝난 예약의 완료 화면. 예약 ID는 상세와 같은 `?id=`로 받는다. */
+export function bookCompleteHref(id: BookingId): string {
+  return `${BOOK_HREFS.complete}?${BOOKING_ID_PARAM}=${encodeURIComponent(id)}`;
+}

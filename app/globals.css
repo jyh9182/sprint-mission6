@@ -396,6 +396,97 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-instructor__info dd{margin:2px 0 0;font-size:15px;line-height:22px;font-weight:700}
 .lc-instructor__find{text-align:center;font-size:13px;line-height:20px;color:var(--lc-muted)}
 .lc-instructor__find a{display:inline-flex;align-items:center;min-height:var(--lc-hit-target);padding:0 var(--lc-space-1);font-weight:700;color:var(--lc-ink)}
+/* ── 예약 흐름(Figma 09 일정 · 10 공간 · 11 확인 · 12 완료) ── */
+:root{--lc-radius-photo:9px;--lc-stroke-thin:.7px;--lc-stroke-selected:1.2px;--lc-selection-tint:rgba(56,117,199,.035);--lc-check-border:#d5d1cb}
+.lc-book-instructor{display:flex;align-items:center;gap:var(--lc-space-3);min-width:0;padding:var(--lc-space-2) 10px;border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control);background:var(--lc-surface)}
+.lc-book-instructor[data-size=large]{padding:var(--lc-space-3);background:var(--lc-white)}
+.lc-book-receipt .lc-book-instructor{padding:0;border:0}
+.lc-book-instructor__photo{width:48px;height:48px;flex-shrink:0;border-radius:var(--lc-radius-photo);object-fit:cover;object-position:center 30%;background:var(--lc-white)}
+.lc-book-instructor[data-size=large] .lc-book-instructor__photo{width:62px;height:62px;background:var(--lc-surface)}
+.lc-book-instructor__text{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.lc-book-instructor__name{font-size:16px;line-height:24px;font-weight:700}
+.lc-book-instructor__lesson{font-size:12px;line-height:18px;color:var(--lc-muted);overflow-wrap:anywhere}
+.lc-book-instructor__duration{flex-shrink:0;display:inline-flex;align-items:center;height:28px;padding:0 var(--lc-space-3);border-radius:var(--lc-radius-full);background:var(--lc-white);font-size:11px;line-height:16px;color:var(--lc-muted)}
+.lc-book-instructor__badge{flex-shrink:0;align-self:flex-start}
+.lc-book-selection{display:flex;align-items:center;gap:var(--lc-space-3);min-height:var(--lc-hit-target);padding:var(--lc-space-2) var(--lc-space-4);border-radius:var(--lc-radius-control);background:var(--lc-mint);font-size:14px;line-height:22px;font-weight:700}
+.lc-book-selection[data-tone=surface]{background:var(--lc-surface)}
+.lc-book-selection img{flex-shrink:0}
+.lc-cal{display:flex;flex-direction:column;gap:var(--lc-space-2);min-width:0;padding:var(--lc-space-3);border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control);background:var(--lc-white)}
+.lc-cal--loading{height:286px;background:var(--lc-surface)}
+.lc-cal__head{display:flex;align-items:center;justify-content:space-between;height:32px}
+.lc-cal__month{font-size:20px;line-height:28px;font-weight:700}
+.lc-cal__nav{display:flex;gap:var(--lc-space-2)}
+.lc-cal__nav-button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--lc-radius-full);background:transparent;cursor:pointer}
+.lc-cal__nav-button--next img{transform:scaleX(-1)}
+.lc-cal__nav-button:disabled{opacity:var(--lc-disabled-opacity);cursor:not-allowed}
+.lc-cal__grid{width:100%;border-collapse:collapse;table-layout:fixed}
+.lc-cal__grid th{height:24px;font-size:12px;line-height:24px;font-weight:400;color:var(--lc-muted);text-align:center}
+.lc-cal__grid td{height:38px;padding:0;text-align:center}
+.lc-cal__day{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:0;border-radius:var(--lc-radius-full);background:transparent;color:var(--lc-ink);font:inherit;font-size:14px;line-height:22px;cursor:pointer}
+.lc-cal__day[aria-current=date]{background:var(--lc-surface)}
+.lc-cal__day[aria-pressed=true]{background:var(--lc-primary);color:var(--lc-white);font-weight:700}
+.lc-cal__day:disabled{color:var(--lc-muted);opacity:.6;cursor:not-allowed}
+.lc-book-times{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lc-book-times__head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--lc-space-3)}
+.lc-book-times__title{font-size:18px;line-height:24px;font-weight:700}
+.lc-book-times__note{font-size:12px;line-height:20px;color:var(--lc-muted)}
+.lc-book-times__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--lc-space-2) var(--lc-space-3)}
+.lc-book-slot{height:var(--lc-hit-target);padding:0;border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control);background:var(--lc-white);color:var(--lc-muted);font:inherit;font-size:16px;line-height:24px;cursor:pointer}
+.lc-book-slot[aria-pressed=true]{border-color:var(--lc-primary);background:var(--lc-primary);color:var(--lc-white);font-weight:700}
+.lc-book-slot:disabled{opacity:var(--lc-disabled-opacity);cursor:not-allowed}
+.lc-book-rooms{display:flex;flex-direction:column;gap:var(--lc-space-3);min-width:0}
+.lc-book-rooms__head{margin:var(--lc-space-1) 0 -2px}
+.lc-book-rooms__title{font-size:16px;line-height:24px;font-weight:700}
+.lc-book-studio{display:flex;align-items:center;gap:var(--lc-space-3);min-width:0;padding:var(--lc-space-2);border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control)}
+.lc-book-studio__photo{width:130px;height:90px;flex-shrink:0;border-radius:var(--lc-radius-photo);object-fit:cover;background:var(--lc-surface)}
+.lc-book-studio__text{display:flex;flex-direction:column;align-items:flex-start;gap:var(--lc-space-1);min-width:0}
+.lc-book-studio__brand{font-size:12px;line-height:20px;color:var(--lc-muted)}
+.lc-book-studio__name{font-size:18px;line-height:28px;font-weight:700}
+.lc-book-studio__badge{display:inline-flex;align-items:center;height:24px;padding:0 var(--lc-space-3);border-radius:var(--lc-radius-full);background:var(--lc-surface);font-size:11px;line-height:16px;color:var(--lc-muted)}
+.lc-book-room{position:relative;display:flex;align-items:center;gap:var(--lc-space-3);min-width:0;padding:var(--lc-space-2);border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control);background:var(--lc-white);cursor:pointer}
+.lc-book-room[data-checked]{border:var(--lc-stroke-selected) solid var(--lc-focus);background:linear-gradient(var(--lc-selection-tint),var(--lc-selection-tint)),var(--lc-white)}
+.lc-book-room:has(input:focus-visible){outline:var(--lc-stroke-focus) solid var(--lc-focus);outline-offset:2px}
+.lc-book-room:has(input:disabled){cursor:default}
+.lc-book-room__photo{width:90px;height:70px;flex-shrink:0;border-radius:var(--lc-radius-photo);object-fit:cover;background:var(--lc-surface)}
+.lc-book-room__text{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.lc-book-room__name{font-size:16px;line-height:24px;font-weight:700}
+.lc-book-room__detail{font-size:12px;line-height:20px;color:var(--lc-muted);overflow-wrap:anywhere}
+.lc-book-room__studio{font-size:11px;line-height:18px;color:var(--lc-muted)}
+.lc-book-room__check{align-self:flex-start;flex-shrink:0;width:20px;height:20px;margin:6px var(--lc-space-1) 0 0;border:var(--lc-stroke-selected) solid var(--lc-check-border);border-radius:var(--lc-radius-full)}
+.lc-book-room[data-checked] .lc-book-room__check{border:0;background:url(/assets/ui/check-circle.svg) center/20px 20px no-repeat}
+.lc-book-card{display:flex;flex-direction:column;gap:var(--lc-space-2);min-width:0;padding:var(--lc-space-4);border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control);background:var(--lc-white)}
+.lc-book-card__title{font-size:16px;line-height:24px;font-weight:700}
+.lc-book-info{margin:0;display:flex;flex-direction:column}
+.lc-book-info__row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:var(--lc-space-3);padding:10px 0;border-bottom:var(--lc-stroke) solid var(--lc-border)}
+.lc-book-info__row:last-child{border-bottom:0;padding-bottom:0}
+.lc-book-info__row dt{display:flex;align-items:center;gap:var(--lc-space-2);min-width:64px;font-size:12px;line-height:22px;color:var(--lc-muted)}
+.lc-book-info__row dd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--lc-space-1) var(--lc-space-2);margin:0;min-width:0;font-size:13px;line-height:22px;font-weight:700;overflow-wrap:anywhere}
+.lc-book-info__edit{display:inline-flex;align-items:center;min-height:28px;margin:-3px calc(var(--lc-space-2) * -1) -3px auto;padding:0 var(--lc-space-2);border-radius:var(--lc-radius-control);font-size:11px;line-height:18px;font-weight:500;color:var(--lc-muted);text-decoration:underline;text-underline-offset:2px}
+.lc-book-price{display:flex;flex-direction:column;padding:var(--lc-space-3) var(--lc-space-4);border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control);background:var(--lc-surface)}
+.lc-book-price__total{display:flex;align-items:center;justify-content:space-between;gap:var(--lc-space-3);padding-bottom:var(--lc-space-2);border-bottom:var(--lc-stroke) solid var(--lc-border)}
+.lc-book-price__label{font-size:14px;line-height:22px;font-weight:700}
+.lc-book-price__amount{font-size:28px;line-height:34px;font-weight:700}
+.lc-book-price__detail{padding-top:var(--lc-space-2);font-size:12px;line-height:20px;color:var(--lc-muted)}
+.lc-find__body>.lc-alert,.lc-book-complete__body>.lc-alert,.lc-book-error .lc-alert{max-width:none}
+.lc-book-error{display:flex;flex-direction:column;gap:var(--lc-space-2)}
+.lc-book-error__link{align-self:flex-start;display:inline-flex;align-items:center;min-height:var(--lc-hit-target);padding:0 var(--lc-space-1);font-size:13px;line-height:20px;font-weight:700;color:var(--lc-ink)}
+.lc-book-agree{display:flex;align-items:center;gap:var(--lc-space-3);min-height:var(--lc-hit-target);font-size:13px;line-height:20px;color:var(--lc-muted);cursor:pointer}
+.lc-book-agree input{width:18px;height:18px;flex-shrink:0;margin:0;accent-color:var(--lc-primary)}
+.lc-book-complete__brand{display:flex;align-items:center;justify-content:center;height:var(--lc-header-height);font-size:16px;line-height:26px;font-weight:700}
+.lc-book-complete__body{display:flex;flex-direction:column;gap:var(--lc-space-4)}
+.lc-book-complete__body>*{flex-shrink:0}
+.lc-book-complete__hero{display:flex;flex-direction:column;align-items:center;gap:var(--lc-space-2);text-align:center}
+.lc-book-complete__visual{width:100%;max-width:350px;height:auto;margin-bottom:var(--lc-space-1)}
+.lc-book-complete__title{font-size:26px;line-height:34px;font-weight:700;letter-spacing:-.6px}
+.lc-book-complete__description{font-size:14px;line-height:20px;color:var(--lc-muted)}
+.lc-book-receipt{gap:0}
+.lc-book-receipt__divider{display:block;height:var(--lc-stroke);margin:var(--lc-space-3) 0 var(--lc-space-2);background:var(--lc-border)}
+.lc-book-receipt__rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.lc-book-receipt__rows li{display:flex;align-items:center;gap:var(--lc-space-2);min-height:30px;font-size:13px;line-height:20px;color:var(--lc-muted);overflow-wrap:anywhere}
+.lc-book-receipt__rows img{flex-shrink:0}
+.lc-book-receipt__amount{margin-top:var(--lc-space-1);text-align:right;font-size:11px;line-height:18px;color:var(--lc-muted)}
+.lc-book-complete__footer{gap:var(--lc-space-3)}
+@media(max-width:360px){.lc-book-studio__photo{width:104px;height:80px}.lc-book-room__photo{width:72px;height:60px}.lc-cal__day{width:30px;height:30px}.lc-book-complete__title{font-size:23px;line-height:31px}}
 /* ── 태블릿 가로(1024px 이상) — 스마트폰 세로 배치는 그대로 두고 넓은 화면에서만 배치를 바꾼다 ──
    · 내비가 있는 화면(홈·예약 목록, .lc-app--nav): 하단 내비 → 왼쪽 사이드바, 콘텐츠는 2열 그리드
    · 상세·생성·수정: 가운데 정렬한 넓은 단일 열(상세 정보·메모 카드는 2열) */
@@ -446,4 +537,11 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
   .lc-instructor__profile,.lc-instructor__card--match,.lc-instructor__find{grid-column:1/-1}
   .lc-instructor__photo{width:168px;height:200px}
   .lc-instructor__name{font-size:28px;line-height:38px}
+  .lc-cal{padding:var(--lc-space-4)}
+  .lc-cal__grid td{height:46px}
+  .lc-cal__day{width:40px;height:40px;font-size:15px}
+  .lc-book-times__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lc-book-complete__body{max-width:520px;width:100%;margin:0 auto}
+  .lc-book-complete__footer{flex-direction:row;justify-content:center}
+  .lc-book-complete__footer .lc-button{flex:0 1 260px}
 }

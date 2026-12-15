@@ -36,7 +36,7 @@ Codex 시안이 승인된 Figma와 충돌하면 바로 반영하지 말고 차�
 
 ## 유지할 내용과 스타일
 
-첫 화면 `/`는 앱 홈이다. Figma `01_Home_Reference`(23:67) 순서대로 히어로 → 서비스 특징 4개 → 추천 강사(스마트폰 3명·태블릿 가로 5명, `전체보기`) → 다가오는 레슨 → 데모 안내 한 줄이고, 내비(홈·찾기·예약·마이)가 붙는다. 강사를 홈에 한꺼번에 나열하지 않는다. 홈 `강사 찾기`와 내비 `찾기`는 같은 강사 찾기 흐름 1단계 `/find/instrument`로 간다(Figma 프로토타입 순서 05 악기 → 02 취향 → 06 목표·실력 → 07 조건 → 08 찾는 중 → 03 추천 `/find/results` → 04 강사 상세 `/instructors/detail?offer=&from=`). 선택값은 sessionStorage(`lessonconnect:find:v1`)에만 두고, 추천은 선택과 카탈로그가 실제로 겹치는 항목(`lib/find/match.ts`)으로 순서·이유를 만든다. 09~12(예약 흐름) Figma 화면은 아직 옮기지 않았고 상세의 `이 강사와 레슨하기`는 기존 `/bookings/new`로 간다. 전체 강사는 `/instructors`(홈 `전체보기`)에서 본다. Figma의 AI 매칭률·별점·찜·알림·'검증된 강사'는 근거 데이터·기능이 없어 옮기지 않는다. 예약 화면은 `/bookings`(목록), `/bookings/new`(생성), `/bookings/detail?id=`(상세), `/bookings/edit?id=`(수정)이다. 화이트 배경, 다크 버튼, Noto Sans KR, 민트 배지, 둥근 카드를 유지한다. 전체 화면을 PNG로 대체하지 않는다.
+첫 화면 `/`는 앱 홈이다. Figma `01_Home_Reference`(23:67) 순서대로 히어로 → 서비스 특징 4개 → 추천 강사(스마트폰 3명·태블릿 가로 5명, `전체보기`) → 다가오는 레슨 → 데모 안내 한 줄이고, 내비(홈·찾기·예약·마이)가 붙는다. 강사를 홈에 한꺼번에 나열하지 않는다. 홈 `강사 찾기`와 내비 `찾기`는 같은 강사 찾기 흐름 1단계 `/find/instrument`로 간다(Figma 프로토타입 순서 05 악기 → 02 취향 → 06 목표·실력 → 07 조건 → 08 찾는 중 → 03 추천 `/find/results` → 04 강사 상세 `/instructors/detail?offer=&from=`). 선택값은 sessionStorage(`lessonconnect:find:v1`)에만 두고, 추천은 선택과 카탈로그가 실제로 겹치는 항목(`lib/find/match.ts`)으로 순서·이유를 만든다. 상세의 `이 강사와 레슨하기`는 예약 흐름(Figma 09 일정 `/book/schedule` → 10 공간 `/book/space` → 11 확인 `/book/confirm` → 12 완료 `/book/complete?id=`, 쿼리 `?offer=&from=`)으로 간다. 흐름의 선택값은 sessionStorage(`lessonconnect:book:v1`)에만 두고, 11에서 확인 체크 후 `예약하기`를 눌러야 LocalStorage 예약 저장소에 쓴다. 실시간 가용성은 없으며 지난 날짜·시각과 이 브라우저에 이미 예약한 시간만 비활성이다. 강사 목록 카드의 `이 강사와 레슨하기`와 예약 목록의 `새 레슨 예약`은 기존 `/bookings/new` 폼을 쓴다. 전체 강사는 `/instructors`(홈 `전체보기`)에서 본다. Figma의 AI 매칭률·별점·찜·알림·'검증된 강사'는 근거 데이터·기능이 없어 옮기지 않는다. 예약 화면은 `/bookings`(목록), `/bookings/new`(생성), `/bookings/detail?id=`(상세), `/bookings/edit?id=`(수정)이다. 화이트 배경, 다크 버튼, Noto Sans KR, 민트 배지, 둥근 카드를 유지한다. 전체 화면을 PNG로 대체하지 않는다.
 
 현재 서비스는 데모다. 예약은 이 브라우저의 LocalStorage에만 저장된다. 실제 AI·예약 확정·결제·문자·개인정보 수집은 연결하지 않는다. 강사 10명은 가상 인물이고 프로필은 코드로 만든 에디토리얼 일러스트(`public/assets/instructors`)이며 `python3 -I scripts/generate-instructor-avatars.py public/assets/instructors`로 다시 만든다. SVG를 손으로 고치지 말고 스크립트를 고친다. 사용자 결정(2026-12-14)에 따라 화면에는 '예시' 표기 없이 실제 서비스처럼 표시하고, 데모라는 안내는 홈 하단 한 줄만 둔다. 실존 인물·기관 이름, 허위 후기, AI 매칭률·별점, 경력·수상 같은 실적, 실제 예약번호, 운영 실적은 추가하지 않는다.
 
@@ -54,6 +54,7 @@ Codex 시안이 승인된 Figma와 충돌하면 바로 반영하지 말고 차�
 - `app/bookings/`: 예약 목록·생성·상세·수정 정적 페이지
 - `app/instructors/`: 강사 목록, `detail/` 강사 상세(쿼리)
 - `app/find/`, `components/find/`, `lib/find/`: 강사 찾기 단계·찾는 중·추천 화면과 선택 상태·추천 계산
+- `app/book/`, `components/book/`, `lib/book/`: 강사 상세에서 이어지는 예약 흐름(일정·공간·확인·완료)과 선택 상태·달력 계산
 - `components/app/`, `components/bookings/`: 앱 홈·강사 카드·강사 목록·내비, 예약 화면 컴포넌트
 - `components/ui/`: 재사용 Button(shadcn/ui 방식)·Field·Badge·Alert·Header·Confirm Dialog
 - `lib/bookings/`: 예약 저장소(LocalStorage v2)·경로 상수(`routes.ts`의 `HOME_HREF = '/'`)·검증·포맷

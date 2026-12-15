@@ -9,6 +9,10 @@ const HONGDAE = ['space-hongdae-drum', 'space-hongdae-ensemble'];
 const PANGYO = ['space-pangyo-1', 'space-pangyo-2'];
 
 const photo = (slug: string) => `/assets/instructors/${slug}.svg`;
+// 레슨실 사진: 동탄은 Figma 10번 화면 사진, 다른 스튜디오는 대표 장비가 보이는 악기 사진을 쓴다.
+const ROOM_STUDIO = '/assets/book/room-studio.jpg';
+const ROOM_ACOUSTIC = '/assets/book/room-acoustic.jpg';
+const find = (slug: string) => `/assets/find/${slug}.jpg`;
 
 const CATALOG_V1: BookingCatalog = deepFreeze<BookingCatalog>({
   version: '1',
@@ -37,15 +41,15 @@ const CATALOG_V1: BookingCatalog = deepFreeze<BookingCatalog>({
     { id: 'offer-song-midi-60', instructorId: 'instructor-song-gaeun', instrumentId: 'midi', instrumentLabel: '미디 작곡', genres: ['edm', 'k-pop'], durationMinutes: 60, examplePriceKRW: 70000, allowedSpaceIds: ['space-gangnam-2'], active: true },
   ],
   spaces: [
-    { id: 'space-dongtan-a', studioName: '동탄 스튜디오', roomName: 'A 레슨실', equipmentLabels: ['기타', '앰프'], active: true },
-    { id: 'space-dongtan-b', studioName: '동탄 스튜디오', roomName: 'B 레슨실', equipmentLabels: ['기타', '앰프'], active: true },
-    { id: 'space-dongtan-c', studioName: '동탄 스튜디오', roomName: 'C 레슨실', equipmentLabels: ['기타'], active: true },
-    { id: 'space-gangnam-1', studioName: '강남 스튜디오', roomName: '1번 룸', equipmentLabels: ['피아노', '마이크'], active: true },
-    { id: 'space-gangnam-2', studioName: '강남 스튜디오', roomName: '2번 룸', equipmentLabels: ['마이크', '모니터 스피커', '미디 키보드'], active: true },
-    { id: 'space-hongdae-drum', studioName: '홍대 스튜디오', roomName: '드럼 룸', equipmentLabels: ['드럼', '베이스 앰프'], active: true },
-    { id: 'space-hongdae-ensemble', studioName: '홍대 스튜디오', roomName: '합주실', equipmentLabels: ['드럼', '기타 앰프', '베이스 앰프'], active: true },
-    { id: 'space-pangyo-1', studioName: '판교 스튜디오', roomName: '연습실 1', equipmentLabels: ['그랜드 피아노'], active: true },
-    { id: 'space-pangyo-2', studioName: '판교 스튜디오', roomName: '연습실 2', equipmentLabels: ['업라이트 피아노', '보면대'], active: true },
+    { id: 'space-dongtan-a', studioName: '동탄 스튜디오', roomName: 'A 레슨실', equipmentLabels: ['기타', '앰프'], photoSrc: ROOM_STUDIO, active: true },
+    { id: 'space-dongtan-b', studioName: '동탄 스튜디오', roomName: 'B 레슨실', equipmentLabels: ['기타', '앰프'], photoSrc: ROOM_ACOUSTIC, active: true },
+    { id: 'space-dongtan-c', studioName: '동탄 스튜디오', roomName: 'C 레슨실', equipmentLabels: ['기타'], photoSrc: ROOM_STUDIO, active: true },
+    { id: 'space-gangnam-1', studioName: '강남 스튜디오', roomName: '1번 룸', equipmentLabels: ['피아노', '마이크'], photoSrc: find('instrument-piano'), active: true },
+    { id: 'space-gangnam-2', studioName: '강남 스튜디오', roomName: '2번 룸', equipmentLabels: ['마이크', '모니터 스피커', '미디 키보드'], photoSrc: find('instrument-midi'), active: true },
+    { id: 'space-hongdae-drum', studioName: '홍대 스튜디오', roomName: '드럼 룸', equipmentLabels: ['드럼', '베이스 앰프'], photoSrc: find('instrument-drum'), active: true },
+    { id: 'space-hongdae-ensemble', studioName: '홍대 스튜디오', roomName: '합주실', equipmentLabels: ['드럼', '기타 앰프', '베이스 앰프'], photoSrc: find('instrument-bass'), active: true },
+    { id: 'space-pangyo-1', studioName: '판교 스튜디오', roomName: '연습실 1', equipmentLabels: ['그랜드 피아노'], photoSrc: find('instrument-piano'), active: true },
+    { id: 'space-pangyo-2', studioName: '판교 스튜디오', roomName: '연습실 2', equipmentLabels: ['업라이트 피아노', '보면대'], photoSrc: find('instrument-violin'), active: true },
   ],
   demoStartTimes: ['18:00', '19:00', '20:00', '21:00'],
 });
