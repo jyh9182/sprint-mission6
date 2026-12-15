@@ -57,15 +57,6 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-check-note{font-size:12px;line-height:18px;color:var(--lc-muted)}
 .lc-check-section,.lc-check-form{display:grid;gap:var(--lc-space-3);min-width:0}
 .lc-check-section h2{font-size:15px;line-height:21px;font-weight:700}
-/* 태블릿 가로 중 높이 800px 이상(1180×820 등): 찾는 중 화면의 그림·체크리스트를 키워 세로를 채운다 */
-@media(min-width:1024px) and (min-height:800px){
-  .lc-matching{gap:14px}
-  .lc-matching__eyebrow{font-size:14px;line-height:20px}
-  .lc-matching__description{font-size:16px;line-height:25px}
-  .lc-matching__visual{zoom:1.2}
-  .lc-matching__steps{padding:var(--lc-space-5) var(--lc-space-6);gap:var(--lc-space-3)}
-  .lc-matching__steps li{font-size:16px;line-height:24px}
-}
 .lc-check-row{display:flex;flex-wrap:wrap;gap:var(--lc-space-2)}
 .lc-check-toggle{display:flex;align-items:center;gap:var(--lc-space-2);font-size:14px;line-height:21px}
 /* ── 3단계 예약 목록(/bookings): 앱 셸 · 목록 · 카드 · 하단 내비 ── */
@@ -551,9 +542,19 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
   .lc-find__main>.lc-choice-grid,.lc-find__main>.lc-find-group:has(.lc-choice--stack),.lc-find__main>.lc-find-group>.lc-choice-grid:has(.lc-choice--stack){flex:1 1 auto}
   .lc-find__main>.lc-choice-grid,.lc-find__main>.lc-find-group>.lc-choice-grid:has(.lc-choice--stack){grid-auto-rows:1fr}
   .lc-find__main .lc-choice--stack .lc-choice__image{flex:1 1 auto;height:0;min-height:var(--lc-find-photo-min)}
+  .lc-find__main .lc-choice-grid--2:has(.lc-choice--stack){grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lc-find__main .lc-choice-grid--2 .lc-choice--stack .lc-choice__text{min-height:calc(2 * 22px + 2 * 19px + 2px)}
   .lc-find__main .lc-choice-grid--2 .lc-choice--stack .lc-choice__image{min-height:76px}
   .lc-find__main .lc-choice__label{font-size:15px;line-height:22px}
   .lc-find__main .lc-choice__description{font-size:13px;line-height:19px}
+  /* 4단계 조건: 지역·예산은 전체 폭, 요일·시간대는 나란히. 남는 높이는 카드가 나눠 가져 안내가 다른 단계와 같은 하단선에 온다 */
+  .lc-find__main:has(>.lc-pref){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);gap:var(--lc-space-4)}
+  .lc-find__main>.lc-pref:nth-of-type(1),.lc-find__main>.lc-pref:nth-of-type(4),.lc-find__main:has(>.lc-pref)>.lc-find-hint{grid-column:1/-1}
+  .lc-find__main>.lc-pref{padding:var(--lc-space-5)}
+  .lc-find__main .lc-pref__title{font-size:15px;line-height:22px}
+  .lc-find__main .lc-pref__value{font-size:18px;line-height:27px}
+  .lc-find__main .lc-pref__chip{min-height:42px;font-size:14px}
+  .lc-find__main .lc-pref__note{font-size:13px;line-height:19px}
   :root{--lc-choice-photo:112px;--lc-choice-row-photo:80px;--lc-find-photo-min:88px}
   .lc-find__prev{flex-basis:var(--lc-tablet-cta-secondary)}
   /* 찾는 중: 세로 가운데. 넘치면 위에서부터(safe) */
@@ -582,4 +583,21 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
   .lc-book-complete__body{max-width:520px;width:100%;margin:0 auto}
   .lc-book-complete__footer{flex-direction:row;justify-content:center}
   .lc-book-complete__footer .lc-button{flex:0 1 260px}
+}
+/* 태블릿 가로 중 폭 1024~1179px: 단계 화면의 오른쪽 열을 넓혀 4단계 칩이 한 줄에 들어가고 다른 단계와 같은 하단선까지만 채운다 */
+@media(min-width:1024px) and (max-width:1179px){
+  :root{--lc-tablet-aside:210px;--lc-tablet-columns-gap:32px}
+  .lc-find__title{font-size:26px;line-height:36px}
+  .lc-find__main>.lc-pref{padding:var(--lc-space-4)}
+  .lc-find__main .lc-pref__value{font-size:16px;line-height:24px}
+  .lc-find__main .lc-pref__chip{min-height:38px;padding:0 10px;font-size:13px}
+}
+/* 태블릿 가로 중 높이 800px 이상(1180×820 등): 찾는 중 화면의 그림·체크리스트를 키워 세로를 채운다 */
+@media(min-width:1024px) and (min-height:800px){
+  .lc-matching{gap:14px}
+  .lc-matching__eyebrow{font-size:14px;line-height:20px}
+  .lc-matching__description{font-size:16px;line-height:25px}
+  .lc-matching__visual{zoom:1.2}
+  .lc-matching__steps{padding:var(--lc-space-5) var(--lc-space-6);gap:var(--lc-space-3)}
+  .lc-matching__steps li{font-size:16px;line-height:24px}
 }
