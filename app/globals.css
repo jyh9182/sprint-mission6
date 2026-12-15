@@ -57,6 +57,15 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-check-note{font-size:12px;line-height:18px;color:var(--lc-muted)}
 .lc-check-section,.lc-check-form{display:grid;gap:var(--lc-space-3);min-width:0}
 .lc-check-section h2{font-size:15px;line-height:21px;font-weight:700}
+/* 태블릿 가로 중 높이 800px 이상(1180×820 등): 찾는 중 화면의 그림·체크리스트를 키워 세로를 채운다 */
+@media(min-width:1024px) and (min-height:800px){
+  .lc-matching{gap:14px}
+  .lc-matching__eyebrow{font-size:14px;line-height:20px}
+  .lc-matching__description{font-size:16px;line-height:25px}
+  .lc-matching__visual{zoom:1.2}
+  .lc-matching__steps{padding:var(--lc-space-5) var(--lc-space-6);gap:var(--lc-space-3)}
+  .lc-matching__steps li{font-size:16px;line-height:24px}
+}
 .lc-check-row{display:flex;flex-wrap:wrap;gap:var(--lc-space-2)}
 .lc-check-toggle{display:flex;align-items:center;gap:var(--lc-space-2);font-size:14px;line-height:21px}
 /* ── 3단계 예약 목록(/bookings): 앱 셸 · 목록 · 카드 · 하단 내비 ── */
@@ -493,7 +502,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
    · 모든 화면: 왼쪽 메뉴(루트 레이아웃의 .lc-side-nav, 고정) + 오른쪽 콘텐츠. 화면 안의 하단 내비는 숨긴다.
    · 하단 버튼 영역: 오른쪽 정렬한 고정 폭 버튼
    · 단계·상세 화면: 왼쪽 요약(질문·프로필) + 오른쪽 선택·정보의 2단 */
-:root{--lc-sidebar-width:232px;--lc-tablet-gutter:40px;--lc-tablet-card-min:300px;--lc-tablet-cta:320px;--lc-tablet-cta-secondary:160px;--lc-tablet-aside:clamp(240px,24vw,300px);--lc-tablet-columns-gap:40px;--lc-tablet-genre-min:92px}
+:root{--lc-sidebar-width:232px;--lc-tablet-gutter:40px;--lc-tablet-card-min:300px;--lc-tablet-cta:320px;--lc-tablet-cta-secondary:160px;--lc-tablet-aside:clamp(240px,24vw,300px);--lc-tablet-columns-gap:40px}
 .lc-side-nav{display:none}
 @media(min-width:1024px){
   body{padding-left:var(--lc-sidebar-width)}
@@ -529,16 +538,28 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
   .lc-detail-manage{align-items:flex-start}
   .lc-detail-manage .lc-detail-wide{width:var(--lc-tablet-cta)}
   .lc-find__title,.lc-matching__title{font-size:30px;line-height:40px}
-  .lc-find__body{display:grid;grid-template-columns:var(--lc-tablet-aside) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--lc-tablet-columns-gap);row-gap:var(--lc-space-5);align-content:start;align-items:start}
+  .lc-find__body{display:grid;grid-template-columns:var(--lc-tablet-aside) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--lc-tablet-columns-gap);row-gap:var(--lc-space-5);align-content:stretch;align-items:start}
   .lc-find__intro{grid-column:1;grid-row:1;margin-top:var(--lc-space-4)}
   .lc-find__summary{grid-column:1;grid-row:2}
   .lc-find__main{display:flex;flex-direction:column;gap:var(--lc-space-5);grid-column:2;grid-row:1/span 2;min-width:0;margin-top:var(--lc-space-4)}
   .lc-choice-grid--3{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--lc-space-3)}
-  .lc-choice-grid--genre{grid-template-columns:repeat(auto-fill,minmax(var(--lc-tablet-genre-min),1fr))}
+  .lc-choice-grid--genre{grid-template-columns:repeat(4,minmax(0,1fr))}
   .lc-choice-grid--2{gap:var(--lc-space-3)}
-  :root{--lc-choice-photo:112px;--lc-choice-row-photo:80px}
+  /* 찾기 단계: 선택 타일이 남은 세로 공간을 채운다(사진이 커지고, 기준인 4단계처럼 화면 아래까지 찬다) */
+  .lc-find__main{align-self:stretch}
+  .lc-find__main>.lc-choice-grid--3:not(.lc-choice-grid--genre){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lc-find__main>.lc-choice-grid,.lc-find__main>.lc-find-group:has(.lc-choice--stack),.lc-find__main>.lc-find-group>.lc-choice-grid:has(.lc-choice--stack){flex:1 1 auto}
+  .lc-find__main>.lc-choice-grid,.lc-find__main>.lc-find-group>.lc-choice-grid:has(.lc-choice--stack){grid-auto-rows:1fr}
+  .lc-find__main .lc-choice--stack .lc-choice__image{flex:1 1 auto;height:0;min-height:var(--lc-find-photo-min)}
+  .lc-find__main .lc-choice-grid--2 .lc-choice--stack .lc-choice__image{min-height:76px}
+  .lc-find__main .lc-choice__label{font-size:15px;line-height:22px}
+  .lc-find__main .lc-choice__description{font-size:13px;line-height:19px}
+  :root{--lc-choice-photo:112px;--lc-choice-row-photo:80px;--lc-find-photo-min:88px}
   .lc-find__prev{flex-basis:var(--lc-tablet-cta-secondary)}
-  .lc-matching__steps,.lc-matching .lc-find-hint{max-width:520px}
+  /* 찾는 중: 세로 가운데. 넘치면 위에서부터(safe) */
+  .lc-matching{justify-content:safe center}
+  .lc-matching__eyebrow{margin-top:0}
+  .lc-matching__steps,.lc-matching .lc-find-hint{max-width:560px}
   .lc-form-layout{display:grid;grid-template-columns:var(--lc-tablet-aside) minmax(0,1fr);column-gap:var(--lc-tablet-columns-gap);align-content:start;align-items:start}
   .lc-form-layout>*{grid-column:2}
   .lc-form-layout>.lc-form-intro{grid-column:1;grid-row:1/span 2;margin-top:var(--lc-space-4)}
