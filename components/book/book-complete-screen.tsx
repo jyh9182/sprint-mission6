@@ -100,7 +100,7 @@ export function BookCompleteScreen({ id }: { id: string | null }) {
 
       <section className="lc-book-card lc-book-receipt" aria-label="예약 요약">
         {instructor ? (
-          <BookInstructorSummary size="large" photoSrc={instructor.photoSrc} name={snapshot.instructorName} lesson={`${snapshot.instrumentLabel} · ${formatGenres(snapshot.genres)}`} />
+          <BookInstructorSummary size="large" photoSrc={instructor.avatarSrc} name={snapshot.instructorName} lesson={`${snapshot.instrumentLabel} · ${formatGenres(snapshot.genres)}`} />
         ) : (
           <p className="lc-book-instructor__name">{name}</p>
         )}

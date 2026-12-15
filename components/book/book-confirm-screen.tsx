@@ -120,7 +120,7 @@ function ConfirmStepBody({ item, from }: { item: NonNullable<ReturnType<typeof f
 
         <BookInstructorSummary
           size="large"
-          photoSrc={instructor.photoSrc}
+          photoSrc={instructor.avatarSrc}
           name={instructor.name}
           lesson={lessonLine(offer.genres, offer.instrumentLabel)}
           badge={match && match.reasons.length ? <span className="lc-home-badge lc-book-instructor__badge">맞춤 추천</span> : undefined}

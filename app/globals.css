@@ -204,7 +204,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-detail-image__meta{display:flex;flex-direction:column;gap:var(--lc-space-2);min-width:0}
 .lc-detail-image__name,.lc-detail-image__size{font-size:12px;line-height:18px;color:var(--lc-muted);overflow-wrap:anywhere}
 /* ── 앱 홈(첫 화면 /): 다가오는 레슨 · 레슨 가능한 강사. Figma 01_Home_Reference(23:67)의 카드 톤(20px radius·민트 배지)을 따른다 ── */
-:root{--lc-mint:#ddf8ef;--lc-mint-ink:#08795e;--lc-home-photo-width:96px;--lc-home-photo-height:112px}
+:root{--lc-mint:#ddf8ef;--lc-mint-ink:#08795e;--lc-home-photo-width:96px;--lc-home-photo-height:112px;--lc-portrait-position:center top}
 .lc-home-header{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:var(--lc-header-height);padding:var(--lc-space-2) 0}
 .lc-home-header__title{font-size:22px;line-height:30px;font-weight:700;letter-spacing:-.6px}
 .lc-home-header__tagline{font-size:12px;line-height:18px;color:var(--lc-muted)}
@@ -224,7 +224,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-home-card__foot{display:flex;justify-content:space-between;gap:var(--lc-space-2);font-size:12px;line-height:18px;font-weight:500;color:var(--lc-muted)}
 .lc-home-card__action{width:100%;margin-top:var(--lc-space-1)}
 .lc-home-instructor__body{display:flex;align-items:flex-start;gap:var(--lc-space-4);min-width:0}
-.lc-home-instructor__photo{width:var(--lc-home-photo-width);height:var(--lc-home-photo-height);flex-shrink:0;object-fit:cover;border-radius:var(--lc-radius-compact);background:var(--lc-surface)}
+.lc-home-instructor__photo{width:var(--lc-home-photo-width);height:var(--lc-home-photo-height);flex-shrink:0;object-fit:cover;object-position:var(--lc-portrait-position);border-radius:var(--lc-radius-compact);background:var(--lc-surface)}
 .lc-home-instructor__info{display:flex;flex-direction:column;align-items:flex-start;gap:var(--lc-space-1);min-width:0}
 .lc-home-badge{display:inline-flex;align-items:center;height:24px;padding:0 var(--lc-space-2);border-radius:var(--lc-radius-full);background:var(--lc-mint);color:var(--lc-mint-ink);font-size:12px;line-height:18px;font-weight:700}
 /* 홈 히어로 · 서비스 특징 · 추천 강사 — Figma 01_Home_Reference(23:67) Hero 29:87 · Service Features 30:69 · Carousel 30:95 */
@@ -244,7 +244,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-home-picks>li:nth-child(n+4){display:none}
 .lc-pick{display:flex;flex-direction:column;gap:2px;min-width:0;border-radius:var(--lc-radius-compact);color:var(--lc-ink)}
 .lc-pick__media{position:relative;display:block;aspect-ratio:114/110;margin-bottom:var(--lc-space-1);border-radius:var(--lc-radius-compact);overflow:hidden;background:var(--lc-surface)}
-.lc-pick__photo{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.lc-pick__photo{width:100%;height:100%;object-fit:cover;object-position:var(--lc-portrait-position)}
 .lc-pick__badge{position:absolute;left:6px;bottom:6px;display:inline-flex;align-items:center;height:22px;padding:0 var(--lc-space-2);border-radius:var(--lc-radius-full);background:var(--lc-mint);color:var(--lc-mint-ink);font-size:11px;line-height:16px;font-weight:700}
 .lc-pick__name{font-size:14px;line-height:20px;font-weight:700;letter-spacing:-.2px}
 .lc-pick__genres,.lc-pick__price{font-size:12px;line-height:17px;color:var(--lc-muted)}
@@ -357,7 +357,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-results__list>li{display:flex;min-width:0}
 .lc-results__all{align-self:center;display:inline-flex;align-items:center;min-height:var(--lc-hit-target);padding:0 var(--lc-space-3);border-radius:var(--lc-radius-control);font-size:14px;line-height:21px;font-weight:500;color:var(--lc-muted)}
 .lc-result{flex:1 1 auto;display:flex;gap:var(--lc-space-3);min-width:0;padding:var(--lc-space-3);border:var(--lc-stroke) solid var(--lc-border);border-radius:var(--lc-radius-card);background:var(--lc-white)}
-.lc-result__photo{width:96px;height:120px;flex-shrink:0;border-radius:var(--lc-radius-control);object-fit:cover;object-position:center 30%;background:var(--lc-surface)}
+.lc-result__photo{width:96px;height:120px;flex-shrink:0;border-radius:var(--lc-radius-control);object-fit:cover;object-position:var(--lc-portrait-position);background:var(--lc-surface)}
 .lc-result__body{display:flex;flex:1 1 auto;flex-direction:column;gap:var(--lc-space-2);min-width:0}
 .lc-result__top{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .lc-result__name{font-size:16px;line-height:24px;font-weight:700;letter-spacing:-.16px}
@@ -375,7 +375,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-instructor{display:flex;flex-direction:column;gap:var(--lc-space-4)}
 .lc-instructor>*{flex-shrink:0}
 .lc-instructor__profile{display:flex;gap:var(--lc-space-4);align-items:flex-start}
-.lc-instructor__photo{width:128px;height:152px;flex-shrink:0;border-radius:var(--lc-radius-card);object-fit:cover;object-position:center 30%;background:var(--lc-surface)}
+.lc-instructor__photo{width:128px;height:152px;flex-shrink:0;border-radius:var(--lc-radius-card);object-fit:cover;object-position:var(--lc-portrait-position);background:var(--lc-surface)}
 .lc-instructor__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--lc-space-1);min-width:0}
 .lc-instructor__name{font-size:22px;line-height:30px;font-weight:900;letter-spacing:-.6px}
 .lc-instructor__genres{font-size:13px;line-height:19px;color:var(--lc-muted)}
@@ -401,7 +401,7 @@ dialog.lc-dialog::backdrop{background:var(--lc-backdrop);backdrop-filter:none}
 .lc-book-instructor{display:flex;align-items:center;gap:var(--lc-space-3);min-width:0;padding:var(--lc-space-2) 10px;border:var(--lc-stroke-thin) solid var(--lc-border);border-radius:var(--lc-radius-control);background:var(--lc-surface)}
 .lc-book-instructor[data-size=large]{padding:var(--lc-space-3);background:var(--lc-white)}
 .lc-book-receipt .lc-book-instructor{padding:0;border:0}
-.lc-book-instructor__photo{width:48px;height:48px;flex-shrink:0;border-radius:var(--lc-radius-photo);object-fit:cover;object-position:center 30%;background:var(--lc-white)}
+.lc-book-instructor__photo{width:48px;height:48px;flex-shrink:0;border-radius:var(--lc-radius-photo);object-fit:cover;background:var(--lc-white)}
 .lc-book-instructor[data-size=large] .lc-book-instructor__photo{width:62px;height:62px;background:var(--lc-surface)}
 .lc-book-instructor__text{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
 .lc-book-instructor__name{font-size:16px;line-height:24px;font-weight:700}

@@ -83,7 +83,7 @@ function ScheduleStepBody({ item, from }: { item: NonNullable<ReturnType<typeof 
       summary={date && startTime ? <BookSelectionSummary>{scheduleLine(date, startTime, offer.durationMinutes)}</BookSelectionSummary> : null}
     >
       <BookInstructorSummary
-        photoSrc={instructor.photoSrc}
+        photoSrc={instructor.avatarSrc}
         name={instructor.name}
         lesson={lessonLine(offer.genres, offer.instrumentLabel)}
         badge={<span className="lc-book-instructor__duration">{offer.durationMinutes}분 레슨</span>}

@@ -15,8 +15,10 @@ export type GenreId = (typeof GENRE_IDS)[number];
 export interface InstructorReference {
   id: string;
   name: string;
-  /** 프로필 이미지 경로(public 기준). 가상 인물 일러스트다. */
+  /** 프로필 사진 경로(public 기준). AI로 만든 가상 인물 실사 사진(2:3 세로)이다. */
   photoSrc: string;
+  /** 얼굴 중심 정사각형 크롭(예약 흐름의 작은 썸네일용). */
+  avatarSrc: string;
   /** 카드에 보이는 한 줄 소개. 레슨 방식만 적고 경력·후기·실적은 적지 않는다. */
   intro: string;
   /** 강사 상세의 소개 문단. 레슨 진행 방식만 적는다. */
