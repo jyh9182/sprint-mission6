@@ -118,44 +118,49 @@ function ConfirmStepBody({ item, from }: { item: NonNullable<ReturnType<typeof f
           <p className="lc-find__description">선택한 강사와 일정, 공간이 맞나요?</p>
         </div>
 
-        <BookInstructorSummary
-          size="large"
-          photoSrc={instructor.avatarSrc}
-          name={instructor.name}
-          lesson={lessonLine(offer.genres, offer.instrumentLabel)}
-          badge={match && match.reasons.length ? <span className="lc-home-badge lc-book-instructor__badge">맞춤 추천</span> : undefined}
-        />
+        {/* 태블릿 가로: 왼쪽 열(질문 아래)에 강사, 오른쪽 열에 예약 정보. 스마트폰은 기존 세로 순서 그대로 */}
+        <div className="lc-find__summary">
+          <BookInstructorSummary
+            size="large"
+            photoSrc={instructor.avatarSrc}
+            name={instructor.name}
+            lesson={lessonLine(offer.genres, offer.instrumentLabel)}
+            badge={match && match.reasons.length ? <span className="lc-home-badge lc-book-instructor__badge">맞춤 추천</span> : undefined}
+          />
+        </div>
 
-        <section className="lc-book-card" aria-labelledby="book-info">
-          <h2 id="book-info" className="lc-book-card__title">예약 정보</h2>
-          <dl className="lc-book-info">
-            <InfoRow icon="/assets/ui/calendar.svg" label="날짜" value={formatLessonDate(draft.date)} editHref={scheduleHref} editLabel="날짜·시간 수정" />
-            <InfoRow icon="/assets/ui/clock.svg" label="시간" value={`${formatLessonTimeRange(draft.startTime, offer.durationMinutes)} · ${offer.durationMinutes}분`} />
-            <InfoRow icon="/assets/ui/location.svg" label="장소" value={space ? `${space.studioName} · ${space.roomName}` : ''} editHref={spaceHref} editLabel="장소 수정" />
-          </dl>
-        </section>
+        <div className="lc-find__main">
+          <section className="lc-book-card" aria-labelledby="book-info">
+            <h2 id="book-info" className="lc-book-card__title">예약 정보</h2>
+            <dl className="lc-book-info">
+              <InfoRow icon="/assets/ui/calendar.svg" label="날짜" value={formatLessonDate(draft.date)} editHref={scheduleHref} editLabel="날짜·시간 수정" />
+              <InfoRow icon="/assets/ui/clock.svg" label="시간" value={`${formatLessonTimeRange(draft.startTime, offer.durationMinutes)} · ${offer.durationMinutes}분`} />
+              <InfoRow icon="/assets/ui/location.svg" label="장소" value={space ? `${space.studioName} · ${space.roomName}` : ''} editHref={spaceHref} editLabel="장소 수정" />
+            </dl>
+          </section>
 
-        <section className="lc-book-price" aria-labelledby="book-price">
-          <div className="lc-book-price__total">
-            <h2 id="book-price" className="lc-book-price__label">총 이용 금액</h2>
-            <p className="lc-book-price__amount">{formatPrice(offer.examplePriceKRW)}</p>
-          </div>
-          <p className="lc-book-price__detail">{offer.durationMinutes}분 레슨 1회</p>
-        </section>
+          <section className="lc-book-price" aria-labelledby="book-price">
+            <div className="lc-book-price__total">
+              <h2 id="book-price" className="lc-book-price__label">총 이용 금액</h2>
+              <p className="lc-book-price__amount">{formatPrice(offer.examplePriceKRW)}</p>
+            </div>
+            <p className="lc-book-price__detail">{offer.durationMinutes}분 레슨 1회</p>
+          </section>
 
-        <InlineAlert title="레슨 전에 확인해주세요">{'장소와 준비물은 예약 상세에서\n다시 확인할 수 있어요.'}</InlineAlert>
+          <InlineAlert title="레슨 전에 확인해주세요">{'장소와 준비물은 예약 상세에서\n다시 확인할 수 있어요.'}</InlineAlert>
 
-        {alert ? (
-          <div className="lc-book-error">
-            <InlineAlert tone="error" title={alert.title}>{alert.message}</InlineAlert>
-            {alert.scheduleLink ? <Link href={scheduleHref} className="lc-book-error__link lc-focus-ring">일정 다시 선택 ›</Link> : null}
-          </div>
-        ) : null}
+          {alert ? (
+            <div className="lc-book-error">
+              <InlineAlert tone="error" title={alert.title}>{alert.message}</InlineAlert>
+              {alert.scheduleLink ? <Link href={scheduleHref} className="lc-book-error__link lc-focus-ring">일정 다시 선택 ›</Link> : null}
+            </div>
+          ) : null}
 
-        <label className="lc-book-agree">
-          <input type="checkbox" checked={acknowledged} disabled={saving} onChange={(e) => setAcknowledged(e.currentTarget.checked)} />
-          <span>예약 내용과 이용 안내를 확인했어요.</span>
-        </label>
+          <label className="lc-book-agree">
+            <input type="checkbox" checked={acknowledged} disabled={saving} onChange={(e) => setAcknowledged(e.currentTarget.checked)} />
+            <span>예약 내용과 이용 안내를 확인했어요.</span>
+          </label>
+        </div>
       </div>
       <footer className="lc-detail-footer lc-find__footer">
         <Button asChild variant="appSecondary" className="lc-find__prev">

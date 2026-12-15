@@ -296,7 +296,7 @@ export function BookingForm({
 
   return (
     <>
-      <div className="lc-form-viewport">
+      <div className="lc-form-viewport lc-form-layout">
         {notice ? (
           <div className="lc-form-alert">{notice}</div>
         ) : alert ? (

@@ -351,3 +351,68 @@ for (const [width, height] of [[1180, 820], [1024, 768]] as const) {
     expect(failures).toEqual([]);
   });
 }
+
+// 태블릿 가로: 내비가 없던 단계·상세·폼 화면도 왼쪽 메뉴 + 오른쪽 콘텐츠로 통일하고, 단계·상세·폼은 왼쪽 요약 + 오른쪽 본문 2단.
+// 스마트폰 세로에서는 이 화면들에 메뉴를 보이지 않는다(기존 Figma 앱 배치 유지).
+const FIND_DRAFT = { instrument: 'guitar', genres: ['rock'], goal: 'hobby', level: 'first', region: 'any', days: 'any', budget: 'any' };
+const SIDE_SCREENS: { path: (id: string, date: string) => string; tab: string; columns?: [string, string] }[] = [
+  { path: () => '/find/instrument', tab: '찾기', columns: ['.lc-find__intro', '.lc-find__main'] },
+  { path: () => '/find/taste', tab: '찾기', columns: ['.lc-find__intro', '.lc-find__main'] },
+  { path: () => '/find/goal', tab: '찾기', columns: ['.lc-find__intro', '.lc-find__main'] },
+  { path: () => '/find/preferences', tab: '찾기', columns: ['.lc-find__intro', '.lc-find__main'] },
+  { path: () => `/instructors/detail?offer=${OFFER}&from=home`, tab: '찾기', columns: ['.lc-instructor__profile', '.lc-instructor__main'] },
+  { path: () => `/book/schedule?offer=${OFFER}&from=home`, tab: '예약', columns: ['.lc-find__intro', '.lc-find__main'] },
+  { path: () => `/book/space?offer=${OFFER}&from=home`, tab: '예약', columns: ['.lc-find__intro', '.lc-find__main'] },
+  { path: () => `/book/confirm?offer=${OFFER}&from=home`, tab: '예약', columns: ['.lc-find__summary', '.lc-find__main'] },
+  { path: () => '/bookings/new', tab: '예약', columns: ['.lc-form-intro', '.lc-form'] },
+  { path: (id) => `/bookings/edit?id=${id}`, tab: '예약', columns: ['.lc-form-intro', '.lc-form'] },
+  { path: (id) => `/bookings/detail?id=${id}`, tab: '예약' },
+];
+
+async function seedFlows(page: Page, width: number, height: number) {
+  const b = booking();
+  await seed(page, storeOf([b]), width, height);
+  const date = seoulDate(Date.now() + 12 * DAY);
+  await page.evaluate(([find, book]) => {
+    sessionStorage.setItem('lessonconnect:find:v1', find);
+    sessionStorage.setItem('lessonconnect:book:v1', book);
+  }, [JSON.stringify(FIND_DRAFT), JSON.stringify({ offerId: OFFER, date, startTime: '20:00', spaceId: 'space-dongtan-a' })] as const);
+  return { id: b.id, date };
+}
+
+for (const [width, height] of [[1180, 820], [1024, 768]] as const) {
+  test(`태블릿 가로 ${width}×${height}: 단계·상세·폼 화면도 왼쪽 메뉴 + 오른쪽 2단 콘텐츠, 가로 넘침 없음`, async ({ page }) => {
+    const failures = watchErrors(page);
+    const { id, date } = await seedFlows(page, width, height);
+    for (const screen of SIDE_SCREENS) {
+      const path = screen.path(id, date);
+      await page.goto(url(path));
+      const nav = page.getByRole('navigation', { name: '앱 메뉴' });
+      await expect(nav, path).toHaveCount(1);
+      await expect(nav.getByRole('link', { name: screen.tab }), path).toHaveAttribute('aria-current', 'page');
+      const navBox = (await nav.boundingBox())!;
+      expect(navBox.x, path).toBe(0);
+      expect(navBox.height, path).toBeGreaterThan(height - 2);
+      const app = (await page.locator('.lc-app').boundingBox())!;
+      expect(app.x, path).toBeGreaterThanOrEqual(navBox.width - 1);
+      if (screen.columns) {
+        const [aside, main] = screen.columns;
+        await expect(page.locator(main).first(), path).toBeVisible();
+        const [a, m] = [(await page.locator(aside).first().boundingBox())!, (await page.locator(main).first().boundingBox())!];
+        expect(m.x, `${path} 오른쪽 열`).toBeGreaterThanOrEqual(a.x + a.width);
+      }
+      await expectNoHorizontalOverflow(page);
+    }
+    expect(failures).toEqual([]);
+  });
+}
+
+test('스마트폰 390×844: 단계·상세·폼 화면에는 메뉴가 보이지 않는다', async ({ page }) => {
+  const { id, date } = await seedFlows(page, 390, 844);
+  for (const screen of SIDE_SCREENS) {
+    const path = screen.path(id, date);
+    await page.goto(url(path));
+    await expect(page.locator('.lc-app')).toBeVisible();
+    await expect(page.getByRole('navigation', { name: '앱 메뉴' }), path).toHaveCount(0);
+  }
+});

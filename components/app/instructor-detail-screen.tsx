@@ -95,44 +95,47 @@ export function InstructorDetailScreen({ offerId, from }: { offerId: string | nu
           </div>
         </section>
 
-        {match && match.reasons.length ? (
-          <section className="lc-instructor__card lc-instructor__card--match" aria-labelledby="instructor-match">
-            <h3 id="instructor-match" className="lc-instructor__title"><img src="/assets/ui/sparkle.svg" alt="" width={18} height={18} />회원님과 잘 맞는 이유</h3>
-            <ul className="lc-instructor__reasons">
-              {match.reasons.map((r) => <li key={r}><img src="/assets/ui/check-small.svg" alt="" width={16} height={16} />{r}</li>)}
+        {/* 스마트폰은 display:contents로 기존 세로 순서 그대로, 태블릿 가로는 오른쪽 열 */}
+        <div className="lc-instructor__main">
+          {match && match.reasons.length ? (
+            <section className="lc-instructor__card lc-instructor__card--match" aria-labelledby="instructor-match">
+              <h3 id="instructor-match" className="lc-instructor__title"><img src="/assets/ui/sparkle.svg" alt="" width={18} height={18} />회원님과 잘 맞는 이유</h3>
+              <ul className="lc-instructor__reasons">
+                {match.reasons.map((r) => <li key={r}><img src="/assets/ui/check-small.svg" alt="" width={16} height={16} />{r}</li>)}
+              </ul>
+            </section>
+          ) : null}
+
+          <section className="lc-instructor__card" aria-labelledby="instructor-bio">
+            <h3 id="instructor-bio" className="lc-instructor__title">선생님 소개</h3>
+            <p className="lc-instructor__bio">{instructor.bio}</p>
+            <h4 className="lc-instructor__subtitle">레슨 스타일</h4>
+            <ul className="lc-instructor__tags">{instructor.styleTags.map((t) => <li key={t}>{t}</li>)}</ul>
+          </section>
+
+          <section className="lc-instructor__card" aria-labelledby="instructor-lesson">
+            <h3 id="instructor-lesson" className="lc-instructor__title">레슨 정보</h3>
+            <dl className="lc-instructor__info">
+              <div><dt><img src="/assets/ui/clock.svg" alt="" width={16} height={16} />레슨 시간</dt><dd>1회 {offer.durationMinutes}분</dd></div>
+              <div><dt><img src="/assets/ui/wallet.svg" alt="" width={16} height={16} />레슨 비용</dt><dd>1회 {formatPrice(offer.examplePriceKRW)}</dd></div>
+            </dl>
+            <h4 className="lc-instructor__subtitle">레슨 공간</h4>
+            <ul className="lc-instructor__spaces">
+              {spaces.map((s) => (
+                <li key={s.id}>
+                  <img src="/assets/ui/location.svg" alt="" width={16} height={16} />
+                  <span><strong>{s.studioName} · {s.roomName}</strong>{s.equipmentLabels.length ? <span className="lc-instructor__equipment">{s.equipmentLabels.join(', ')}</span> : null}</span>
+                </li>
+              ))}
             </ul>
           </section>
-        ) : null}
 
-        <section className="lc-instructor__card" aria-labelledby="instructor-bio">
-          <h3 id="instructor-bio" className="lc-instructor__title">선생님 소개</h3>
-          <p className="lc-instructor__bio">{instructor.bio}</p>
-          <h4 className="lc-instructor__subtitle">레슨 스타일</h4>
-          <ul className="lc-instructor__tags">{instructor.styleTags.map((t) => <li key={t}>{t}</li>)}</ul>
-        </section>
-
-        <section className="lc-instructor__card" aria-labelledby="instructor-lesson">
-          <h3 id="instructor-lesson" className="lc-instructor__title">레슨 정보</h3>
-          <dl className="lc-instructor__info">
-            <div><dt><img src="/assets/ui/clock.svg" alt="" width={16} height={16} />레슨 시간</dt><dd>1회 {offer.durationMinutes}분</dd></div>
-            <div><dt><img src="/assets/ui/wallet.svg" alt="" width={16} height={16} />레슨 비용</dt><dd>1회 {formatPrice(offer.examplePriceKRW)}</dd></div>
-          </dl>
-          <h4 className="lc-instructor__subtitle">레슨 공간</h4>
-          <ul className="lc-instructor__spaces">
-            {spaces.map((s) => (
-              <li key={s.id}>
-                <img src="/assets/ui/location.svg" alt="" width={16} height={16} />
-                <span><strong>{s.studioName} · {s.roomName}</strong>{s.equipmentLabels.length ? <span className="lc-instructor__equipment">{s.equipmentLabels.join(', ')}</span> : null}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {from !== 'results' ? (
-          <p className="lc-instructor__find">
-            나와 잘 맞는 강사가 궁금하다면 <Link href={FIND_START_HREF} className="lc-focus-ring">강사 찾기 ›</Link>
-          </p>
-        ) : null}
+          {from !== 'results' ? (
+            <p className="lc-instructor__find">
+              나와 잘 맞는 강사가 궁금하다면 <Link href={FIND_START_HREF} className="lc-focus-ring">강사 찾기 ›</Link>
+            </p>
+          ) : null}
+        </div>
       </div>
       <footer className="lc-detail-footer">
         {ready ? (

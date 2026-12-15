@@ -74,7 +74,8 @@ export function FindStep({ step, total, progressLabel, eyebrow, title, descripti
           <h1 className="lc-find__title">{title}</h1>
           <p className="lc-find__description">{description}</p>
         </div>
-        {children}
+        {/* 스마트폰은 display:contents로 기존 세로 순서 그대로, 태블릿 가로는 오른쪽 열 */}
+        <div className="lc-find__main">{children}</div>
         {summary ? <div className="lc-find__summary" aria-live="polite">{summary}</div> : null}
       </div>
       <footer className="lc-detail-footer lc-find__footer">

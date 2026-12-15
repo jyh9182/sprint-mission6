@@ -44,8 +44,11 @@ Codex 시안이 승인된 Figma와 충돌하면 바로 반영하지 말고 차�
 
 스마트폰 세로(390×844 기준, 320까지)와 태블릿 가로(1180×820 기준, 1024px 이상) 두 가지를 지원한다. 화면 코드는 하나이고 `app/globals.css`의 `@media(min-width:1024px)` 블록에서만 태블릿 배치를 바꾼다. 스마트폰 배치는 Figma 앱 시안 기준이므로 태블릿 작업 때 바꾸지 않는다.
 
-- 내비가 있는 화면(홈·강사 목록·예약 목록, `.lc-app--nav`): 하단 내비 → 왼쪽 사이드바, 카드는 2열 이상 그리드
-- 상세·생성·수정: 가운데 정렬한 760px 단일 열(상세의 정보·메모 카드는 2열)
+- 모든 화면(사용자 결정 2026-12-15): 왼쪽 메뉴 + 오른쪽 콘텐츠. 왼쪽 메뉴는 `app/layout.tsx`의 `SideNav`(`components/app/side-nav.tsx`, 경로로 선택 탭 결정: 홈 `/`, 찾기 `/find`·`/instructors`, 예약 `/book`·`/bookings`) 하나이며 스마트폰에서는 숨긴다. 화면 안의 하단 내비(`.lc-bottom-nav`)는 태블릿에서 숨긴다.
+- 홈·강사 목록·추천·예약 목록: 카드는 2열 이상 그리드
+- 찾기 단계·예약 일정·공간·확인(`.lc-find__body`): 왼쪽 질문·선택 요약(`.lc-find__intro`·`.lc-find__summary`) + 오른쪽 선택지(`.lc-find__main`). 강사 상세: 왼쪽 프로필 + 오른쪽 카드(`.lc-instructor__main`). 예약 생성·수정(`.lc-form-layout`): 왼쪽 안내 + 오른쪽 입력. 오른쪽 열 래퍼는 스마트폰에서 `display:contents`라 세로 순서가 그대로다.
+- 예약 상세: 정보·메모 카드 2열. 찾는 중·완료: 가운데 정렬
+- 하단 버튼 영역: 오른쪽 정렬 고정 폭(주 버튼 `--lc-tablet-cta`, 이전 `--lc-tablet-cta-secondary`)
 - 768~1023px(태블릿 세로)은 스마트폰 배치를 가운데에 둔다
 
 ## 프로젝트 구조
@@ -55,12 +58,12 @@ Codex 시안이 승인된 Figma와 충돌하면 바로 반영하지 말고 차�
 - `app/instructors/`: 강사 목록, `detail/` 강사 상세(쿼리)
 - `app/find/`, `components/find/`, `lib/find/`: 강사 찾기 단계·찾는 중·추천 화면과 선택 상태·추천 계산
 - `app/book/`, `components/book/`, `lib/book/`: 강사 상세에서 이어지는 예약 흐름(일정·공간·확인·완료)과 선택 상태·달력 계산
-- `components/app/`, `components/bookings/`: 앱 홈·강사 카드·강사 목록·내비, 예약 화면 컴포넌트
+- `components/app/`, `components/bookings/`: 앱 홈·강사 카드·강사 목록·내비(하단 내비, 태블릿 왼쪽 메뉴 `side-nav.tsx`), 예약 화면 컴포넌트
 - `components/ui/`: 재사용 Button(shadcn/ui 방식)·Field·Badge·Alert·Header·Confirm Dialog
 - `lib/bookings/`: 예약 저장소(LocalStorage v2)·경로 상수(`routes.ts`의 `HOME_HREF = '/'`)·검증·포맷
 - `scripts/convert-instructor-photos.mjs`: 강사 원본 사진 → `public/assets/instructors`의 WebP(세로·아바타) 변환
 - `app/globals.css`: 디자인 토큰(`--lc-*`), 레이아웃, 접근성 스타일
-- `app/layout.tsx`: 한국어 문서, 로컬 글꼴, 메타데이터
+- `app/layout.tsx`: 한국어 문서, 로컬 글꼴, 메타데이터, 태블릿 왼쪽 메뉴(`SideNav`)
 - `next.config.ts`: 정적 export. production build 결과는 `out/`
 - `.figma/make/`: Figma 실행·배포 설정. 배포 명령은 사용자 승인 전 실행하지 않는다.
 - `tests/`: 앱 홈·예약 흐름 Playwright 검사(`app-integration.spec.ts` 등, 화면 너비 320/390과 태블릿 가로 1024×768/1180×820)
